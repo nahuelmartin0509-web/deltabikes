@@ -1,0 +1,243 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Producto | Delta Bikes</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Big+Shoulders+Display:wght@700;800;900&family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <div id="siteHeaderMount"></div>
+
+  <main class="container" style="padding-top: 26px;">
+    <nav class="breadcrumb" id="pdpBreadcrumb"></nav>
+    <div id="pdpMount"></div>
+
+    <section class="section" style="border-top:1px solid var(--border); padding-top:48px;">
+      <div class="section-head">
+        <div>
+          <span class="eyebrow">También te puede interesar</span>
+          <h2>Productos similares</h2>
+        </div>
+        <a href="tienda.html" class="section-link">Ver toda la tienda →</a>
+      </div>
+      <div class="products-grid-4" id="relatedGrid"></div>
+    </section>
+  </main>
+
+  <!-- Modal Tabla de Talles -->
+  <div class="backdrop modal-backdrop" id="sizeGuideModal" aria-hidden="true">
+    <div class="modal-box">
+      <button class="close-x" id="closeSizeGuide" style="position:absolute; top:14px; right:18px;">&times;</button>
+      <span class="eyebrow">Guía rápida</span>
+      <h2 style="font-size:2.1rem; margin-bottom:12px;">Tabla de talles por altura</h2>
+      <div class="table-wrap">
+        <table class="compare-table" style="min-width:100%;">
+          <thead>
+            <tr><th>Talle</th><th>Cuadro MTB</th><th>Altura recomendada</th></tr>
+          </thead>
+          <tbody>
+            <tr><td><strong>S</strong></td><td>15" – 16"</td><td>1,55 m a 1,68 m</td></tr>
+            <tr><td><strong>M</strong></td><td>17" – 18"</td><td>1,68 m a 1,78 m</td></tr>
+            <tr><td><strong>L</strong></td><td>19" – 20"</td><td>1,78 m a 1,88 m</td></tr>
+            <tr><td><strong>XL</strong></td><td>21"</td><td>1,88 m a 2,00 m</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <p style="font-size:0.82rem; color:var(--text-muted); margin-top:12px;">¿Estás entre dos talles? Escribinos por WhatsApp y te asesoramos según tu estilo de manejo.</p>
+    </div>
+  </div>
+
+  <div id="siteFooterMount"></div>
+
+  <script src="data.js"></script>
+  <script src="reels.js"></script>
+  <script src="app.js"></script>
+  <script>
+    document.addEventListener('DOMContentLoaded', () => {
+      const D = window.DELTA;
+      const CFG = window.STORE_CONFIG;
+      const params = new URLSearchParams(location.search);
+      const slug = params.get('slug');
+      const p = window.PRODUCTS.find((x) => x.slug === slug) || window.PRODUCTS[0];
+      document.title = `${p.name} | Delta Bikes`;
+
+      const gallery = (p.gallery && p.gallery.length ? p.gallery : [p.image]);
+      let selectedColor = (p.colors && p.colors[0] && p.colors[0].name) || '';
+      const firstInStockSize = (p.sizes || []).find((s) => s.inStock);
+      let selectedSize = firstInStockSize ? firstInStockSize.label : '';
+      let qty = 1;
+
+      document.getElementById('pdpBreadcrumb').innerHTML = `
+        <a href="index.html">Inicio</a> <span>/</span>
+        <a href="${p.isElectric ? 'electrica.html' : p.category === 'Accesorios' ? 'accesorios.html' : 'tienda.html'}">${p.category}</a> <span>/</span>
+        <a href="tienda.html?marca=${encodeURIComponent(p.brand)}">${p.brand}</a> <span>/</span>
+        <span>${p.name}</span>
+      `;
+
+      const mount = document.getElementById('pdpMount');
+      mount.innerHTML = `
+        <div class="pdp-grid">
+          <div class="pdp-gallery">
+            ${gallery.map((img) => `<img src="${img}" alt="${p.name}" />`).join('')}
+          </div>
+
+          <div class="pdp-buy-box">
+            <span class="eyebrow ${p.isElectric ? 'electric' : ''}">${p.brand} · ${p.subCategory || p.category}</span>
+            <h1 class="pdp-title">${p.name}</h1>
+
+            <div class="pdp-price-transfer">${D.formatARS(D.transferPrice(p.price))}</div>
+            <div style="color:${p.isElectric ? 'var(--electric)' : '#ff9c66'}; font-size:0.84rem; font-weight:700;">
+              con Transferencia o depósito bancario (${Math.round(CFG.transferDiscount * 100)}% OFF)
+            </div>
+            <div class="pdp-price-sub">
+              Precio de lista: <strong style="color:#fff;">${D.formatARS(p.price)}</strong> · <strong>${CFG.installments} cuotas sin interés de ${D.formatARS(D.installmentPrice(p.price))}</strong>
+            </div>
+
+            ${
+              p.isElectric
+                ? `<div class="pdp-info-box" style="border-color:rgba(0,212,255,0.4); background:rgba(0,212,255,0.06);">
+                    <strong style="color:var(--electric);">⚡ Reservá hoy con el 30% de seña (${D.formatARS(D.depositPrice(p.price))})</strong><br/>
+                    Congelás el precio y coordinamos revisión por video antes del retiro o despacho nacional.
+                  </div>`
+                : ''
+            }
+
+            ${
+              p.colors && p.colors.length
+                ? `<div class="pdp-variant-group">
+                    <div class="pdp-variant-label"><span>Color: <strong id="colorLabel" style="color:#fff;">${selectedColor}</strong></span></div>
+                    <div class="variant-pills" id="colorPills">
+                      ${p.colors
+                        .map(
+                          (c, idx) =>
+                            `<button type="button" class="variant-btn ${idx === 0 ? 'active' : ''}" data-color="${c.name}">
+                              <span style="display:inline-block; width:10px; height:10px; border-radius:50%; background:${c.hex}; margin-right:6px;"></span>${c.name}
+                            </button>`
+                        )
+                        .join('')}
+                    </div>
+                  </div>`
+                : ''
+            }
+
+            ${
+              p.sizes && p.sizes.length
+                ? `<div class="pdp-variant-group">
+                    <div class="pdp-variant-label">
+                      <span>Talle: <strong id="sizeLabel" style="color:#fff;">${selectedSize || 'Consultar'}</strong></span>
+                      ${p.category === 'Bicicletas' ? `<button type="button" id="openSizeGuide" style="color:var(--primary); font-size:0.76rem; text-decoration:underline;">Tabla de talles</button>` : ''}
+                    </div>
+                    <div class="variant-pills" id="sizePills">
+                      ${p.sizes
+                        .map(
+                          (s) =>
+                            `<button type="button" class="variant-btn ${s.inStock ? (s.label === selectedSize ? 'active' : '') : 'out'}" ${s.inStock ? '' : 'disabled'} data-size="${s.label}">${s.label}</button>`
+                        )
+                        .join('')}
+                    </div>
+                  </div>`
+                : ''
+            }
+
+            ${p.stockNote ? `<div class="stock-urgency" style="margin-top:16px;">${p.stockNote}</div>` : ''}
+
+            <div class="pdp-cta-row">
+              <div class="qty-stepper">
+                <button type="button" id="qtyMinus">-</button>
+                <span id="qtyVal">1</span>
+                <button type="button" id="qtyPlus">+</button>
+              </div>
+              <button type="button" class="btn ${p.isElectric ? 'btn-electric' : 'btn-primary'} btn-full" id="pdpAddBtn">
+                Agregar al carrito
+              </button>
+            </div>
+
+            <div class="pdp-info-box">
+              <strong>Con tarjeta por QR: ${D.formatARS(D.qrPrice(p.price))}</strong><br/>
+              Calculado sobre transferencia + ${Math.round(CFG.qrSurcharge * 100)}%. Te mandamos el link/QR por WhatsApp al instante.
+            </div>
+
+            <a href="${CFG.whatsappUrl}" target="_blank" rel="noopener" class="btn btn-whatsapp btn-full" style="margin-top:12px;">
+              Consultar "${p.name}" por WhatsApp
+            </a>
+
+            <div class="pdp-info-box">
+              <strong>Envíos a todo el país &amp; retiro en local</strong><br/>
+              Despachamos por Andreani, Vía Cargo y Correo Argentino desde ${CFG.city}.
+              <div class="pdp-shipping-form">
+                <input type="text" id="pdpCpInput" placeholder="Tu código postal (ej. 4220)" maxlength="8" />
+                <button type="button" class="btn btn-outline btn-sm" id="pdpCalcBtn">Calcular</button>
+              </div>
+              <div id="pdpShipMsg" style="margin-top:8px; font-weight:600; color:var(--electric);"></div>
+              <a href="https://www.correoargentino.com.ar/formularios/cpa" target="_blank" rel="noopener" style="display:inline-block; margin-top:6px; font-size:0.75rem; text-decoration:underline; color:var(--text-muted);">No sé mi código postal</a>
+            </div>
+
+            <div style="margin-top:24px;">
+              <h3 style="font-size:1.65rem; margin-bottom:8px;">Descripción &amp; Especificaciones</h3>
+              <p style="font-size:0.9rem; color:var(--text-soft);">${p.description}</p>
+              <table class="specs-table">
+                ${(p.specs || []).map(([k, v]) => `<tr><td>${k}</td><td><strong>${v}</strong></td></tr>`).join('')}
+              </table>
+            </div>
+          </div>
+        </div>
+      `;
+
+      // Variant bindings
+      mount.querySelectorAll('[data-color]').forEach((b) => {
+        b.addEventListener('click', () => {
+          mount.querySelectorAll('[data-color]').forEach((x) => x.classList.remove('active'));
+          b.classList.add('active');
+          selectedColor = b.dataset.color;
+          document.getElementById('colorLabel').textContent = selectedColor;
+        });
+      });
+
+      mount.querySelectorAll('[data-size]').forEach((b) => {
+        b.addEventListener('click', () => {
+          mount.querySelectorAll('[data-size]').forEach((x) => x.classList.remove('active'));
+          b.classList.add('active');
+          selectedSize = b.dataset.size;
+          document.getElementById('sizeLabel').textContent = selectedSize;
+        });
+      });
+
+      document.getElementById('qtyMinus').addEventListener('click', () => {
+        qty = Math.max(1, qty - 1);
+        document.getElementById('qtyVal').textContent = qty;
+      });
+      document.getElementById('qtyPlus').addEventListener('click', () => {
+        qty += 1;
+        document.getElementById('qtyVal').textContent = qty;
+      });
+
+      document.getElementById('pdpAddBtn').addEventListener('click', () => {
+        const variant = [selectedColor, selectedSize].filter(Boolean).join(' / ');
+        D.addToCart(p.id, qty, variant);
+        D.openCart();
+      });
+
+      document.getElementById('pdpCalcBtn').addEventListener('click', () => {
+        const cp = document.getElementById('pdpCpInput').value;
+        document.getElementById('pdpShipMsg').textContent = D.estimateShipping(cp);
+      });
+
+      const sgBtn = document.getElementById('openSizeGuide');
+      const sgModal = document.getElementById('sizeGuideModal');
+      if (sgBtn && sgModal) {
+        sgBtn.addEventListener('click', () => sgModal.classList.add('open'));
+        document.getElementById('closeSizeGuide').addEventListener('click', () => sgModal.classList.remove('open'));
+        sgModal.addEventListener('click', (e) => { if (e.target === sgModal) sgModal.classList.remove('open'); });
+      }
+
+      // Related products
+      const related = window.PRODUCTS.filter((x) => x.id !== p.id && (x.category === p.category || x.brand === p.brand)).slice(0, 4);
+      document.getElementById('relatedGrid').innerHTML = related.map(D.renderProductCard).join('');
+    });
+  </script>
+</body>
+</html>

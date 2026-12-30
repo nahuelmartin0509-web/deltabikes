@@ -1,0 +1,108 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Accesorios &amp; Repuestos | Delta Bikes</title>
+  <meta name="description" content="Cascos, luces LED USB, candados U-Lock, infladores, herramientas y cubiertas MTB con envíos a toda Argentina." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Big+Shoulders+Display:wght@700;800;900&family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <div id="siteHeaderMount"></div>
+
+  <section class="page-hero electric-hero">
+    <img class="page-hero-bg" src="BANNERS/banner-accesorios.jpg" alt="Accesorios y Repuestos Delta Bikes" />
+    <div class="container page-hero-inner">
+      <nav class="breadcrumb">
+        <a href="index.html">Inicio</a>
+        <span>/</span>
+        <span>Accesorios &amp; Repuestos</span>
+      </nav>
+      <span class="eyebrow">Equipamiento completo</span>
+      <h1>Accesorios &amp; <span style="color:var(--primary);">Repuestos</span></h1>
+      <p>Todo lo que necesitás para salir más seguro y mantener tu bici o vehículo eléctrico a punto. Envío bonificado en compras superiores a <strong>$180.000</strong>.</p>
+
+      <div class="pill-tabs" id="accTabs">
+        <button class="pill-tab active" data-sub="">Todos</button>
+        <button class="pill-tab" data-sub="Cascos">Cascos &amp; Protección</button>
+        <button class="pill-tab" data-sub="Luces">Luces LED</button>
+        <button class="pill-tab" data-sub="Seguridad">Candados</button>
+        <button class="pill-tab" data-sub="Herramientas">Infladores &amp; Taller</button>
+        <button class="pill-tab" data-sub="Cubiertas">Cubiertas</button>
+      </div>
+    </div>
+  </section>
+
+  <!-- Subcategorías visuales "Desde $..." -->
+  <section class="section section-tight section-alt">
+    <div class="container">
+      <div class="acc-tiles-grid" id="accSubTiles"></div>
+    </div>
+  </section>
+
+  <!-- Grilla filtrable de accesorios -->
+  <section class="section">
+    <div class="container">
+      <div class="section-head">
+        <div>
+          <span class="eyebrow">Stock inmediato</span>
+          <h2 id="accHeading">Todos los accesorios</h2>
+        </div>
+        <span id="accCount" style="font-size:0.88rem; color:var(--text-muted);"></span>
+      </div>
+      <div class="products-grid" id="accGrid"></div>
+    </div>
+  </section>
+
+  <div id="siteFooterMount"></div>
+
+  <script src="data.js"></script>
+  <script src="reels.js"></script>
+  <script src="app.js"></script>
+  <script>
+    document.addEventListener('DOMContentLoaded', () => {
+      const D = window.DELTA;
+      const items = window.PRODUCTS.filter((p) => p.category === 'Accesorios');
+      const params = new URLSearchParams(location.search);
+      let activeSub = params.get('sub') || '';
+
+      document.getElementById('accSubTiles').innerHTML = window.ACCESSORY_SUBCATEGORIES.map((tile) => {
+        const matching = items.filter((p) => p.subCategory === tile.slug);
+        const min = matching.length ? Math.min(...matching.map((m) => D.transferPrice(m.price))) : 0;
+        return `
+          <button type="button" class="acc-tile" data-tile-sub="${tile.slug}" style="text-align:left;">
+            <img src="${tile.image}" alt="${tile.title}" />
+            <div class="acc-tile-body">
+              <h3>${tile.title}</h3>
+              <span class="acc-tile-from">${min ? `Desde ${D.formatARS(min)} transf.` : 'Ver'}</span>
+            </div>
+          </button>
+        `;
+      }).join('');
+
+      const tabs = document.querySelectorAll('#accTabs .pill-tab');
+      const render = (sub) => {
+        activeSub = sub;
+        tabs.forEach((b) => b.classList.toggle('active', b.dataset.sub === sub));
+        const list = sub ? items.filter((p) => p.subCategory === sub) : items;
+        document.getElementById('accHeading').textContent = sub || 'Todos los accesorios';
+        document.getElementById('accCount').textContent = `Mostrando ${list.length} productos`;
+        document.getElementById('accGrid').innerHTML = list.map(D.renderProductCard).join('');
+      };
+
+      tabs.forEach((b) => b.addEventListener('click', () => render(b.dataset.sub)));
+      document.querySelectorAll('[data-tile-sub]').forEach((btn) =>
+        btn.addEventListener('click', () => {
+          render(btn.dataset.tileSub);
+          document.getElementById('accHeading').scrollIntoView({ behavior: 'smooth', block: 'center' });
+        })
+      );
+
+      render(activeSub);
+    });
+  </script>
+</body>
+</html>

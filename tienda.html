@@ -1,0 +1,247 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Tienda | Delta Bikes — Bicicletas, Eléctrica &amp; Accesorios</title>
+  <meta name="description" content="Explorá el catálogo completo de Delta Bikes. Filtrá por estilo (Aventura, Ciudad, Eléctrico, Habilidad), marca (Venzo, Volta, Zion, Raleigh, Nordic), rodado y precio." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Big+Shoulders+Display:wght@700;800;900&family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <div id="siteHeaderMount"></div>
+
+  <section class="page-hero">
+    <div class="container">
+      <nav class="breadcrumb" aria-label="Ruta de navegación">
+        <a href="index.html">Inicio</a>
+        <span>/</span>
+        <span id="breadcrumbCurrent">Tienda</span>
+      </nav>
+      <h1 id="pageTitle">Catálogo Completo</h1>
+      <p id="pageDesc">Elegí por disciplina, marca, rodado o presupuesto. Todos los precios destacan el 15% OFF abonando por transferencia o depósito bancario.</p>
+
+      <div class="pill-tabs" id="styleTabs">
+        <button class="pill-tab active" data-style="">Todos</button>
+        <button class="pill-tab" data-style="Aventura">Aventura</button>
+        <button class="pill-tab" data-style="Ciudad">Ciudad</button>
+        <button class="pill-tab electric" data-style="Eléctrico">⚡ Eléctrico</button>
+        <button class="pill-tab" data-style="Habilidad">Habilidad / BMX</button>
+      </div>
+    </div>
+  </section>
+
+  <main class="container">
+    <div class="catalog-layout">
+      <!-- Sidebar filters -->
+      <aside class="filter-sidebar" id="filterSidebar">
+        <div class="filter-header">
+          <h3>Filtrar por</h3>
+          <button type="button" class="filter-reset" id="resetFiltersBtn">Limpiar todo</button>
+        </div>
+
+        <div class="filter-group">
+          <h4>Categoría</h4>
+          <div id="catFilters"></div>
+        </div>
+
+        <div class="filter-group">
+          <h4>Marca</h4>
+          <div id="brandFilters"></div>
+        </div>
+
+        <div class="filter-group">
+          <h4>Rodado / Tipo</h4>
+          <div id="wheelFilters"></div>
+        </div>
+
+        <div class="filter-group">
+          <h4>Precio de lista (ARS)</h4>
+          <div class="price-range-row">
+            <input type="number" id="minPriceInput" placeholder="Desde" min="0" />
+            <input type="number" id="maxPriceInput" placeholder="Hasta" min="0" />
+          </div>
+          <button type="button" class="btn btn-outline btn-sm btn-full" id="applyPriceBtn" style="margin-top:8px;">Aplicar precio</button>
+        </div>
+      </aside>
+
+      <!-- Products grid -->
+      <section>
+        <div class="catalog-toolbar">
+          <div style="display:flex; align-items:center; gap:12px; flex-wrap:wrap;">
+            <button type="button" class="btn btn-outline btn-sm mobile-filter-toggle" id="mobileFilterToggle">Filtros</button>
+            <span id="resultsCount" style="font-size:0.88rem; color:var(--text-muted);">Cargando...</span>
+          </div>
+
+          <div style="display:flex; gap:10px; align-items:center;">
+            <input type="search" id="catalogSearch" placeholder="Filtrar por nombre..." style="background:var(--bg-card); border:1px solid var(--border-strong); border-radius:8px; padding:9px 12px; font-size:0.84rem; width:190px;" />
+            <select id="sortSelect" class="sort-select" aria-label="Ordenar productos">
+              <option value="featured">Destacados</option>
+              <option value="price-asc">Menor precio</option>
+              <option value="price-desc">Mayor precio</option>
+              <option value="name-asc">A – Z</option>
+            </select>
+          </div>
+        </div>
+
+        <div class="products-grid" id="catalogGrid"></div>
+      </section>
+    </div>
+  </main>
+
+  <div id="siteFooterMount"></div>
+
+  <script src="data.js"></script>
+  <script src="reels.js"></script>
+  <script src="app.js"></script>
+  <script>
+    document.addEventListener('DOMContentLoaded', () => {
+      const params = new URLSearchParams(location.search);
+      const state = {
+        estilo: params.get('estilo') || '',
+        q: params.get('q') || '',
+        cats: params.get('cat') ? [params.get('cat')] : [],
+        brands: params.get('marca') ? [params.get('marca')] : [],
+        wheels: [],
+        minPrice: '',
+        maxPrice: '',
+        sort: 'featured'
+      };
+
+      const allCats = ['Bicicletas', 'Movilidad Eléctrica', 'Accesorios'];
+      const allBrands = [...new Set(window.PRODUCTS.map((p) => p.brand))];
+      const allWheels = [...new Set(window.PRODUCTS.map((p) => p.wheelSize).filter(Boolean))];
+
+      const buildChecks = (id, list, targetArr) => {
+        document.getElementById(id).innerHTML = list
+          .map(
+            (val) => `
+              <label class="filter-check">
+                <input type="checkbox" value="${val}" ${targetArr.includes(val) ? 'checked' : ''} />
+                <span>${val}</span>
+              </label>
+            `
+          )
+          .join('');
+        document.getElementById(id).querySelectorAll('input').forEach((inp) => {
+          inp.addEventListener('change', () => {
+            if (inp.checked) targetArr.push(inp.value);
+            else {
+              const i = targetArr.indexOf(inp.value);
+              if (i >= 0) targetArr.splice(i, 1);
+            }
+            render();
+          });
+        });
+      };
+
+      buildChecks('catFilters', allCats, state.cats);
+      buildChecks('brandFilters', allBrands, state.brands);
+      buildChecks('wheelFilters', allWheels, state.wheels);
+
+      const searchEl = document.getElementById('catalogSearch');
+      searchEl.value = state.q;
+      searchEl.addEventListener('input', (e) => {
+        state.q = e.target.value;
+        render();
+      });
+
+      document.getElementById('sortSelect').addEventListener('change', (e) => {
+        state.sort = e.target.value;
+        render();
+      });
+
+      document.getElementById('applyPriceBtn').addEventListener('click', () => {
+        state.minPrice = document.getElementById('minPriceInput').value;
+        state.maxPrice = document.getElementById('maxPriceInput').value;
+        render();
+      });
+
+      document.getElementById('mobileFilterToggle').addEventListener('click', () => {
+        document.getElementById('filterSidebar').classList.toggle('open');
+      });
+
+      const styleTabs = document.querySelectorAll('#styleTabs .pill-tab');
+      const syncTabs = () => {
+        styleTabs.forEach((t) => t.classList.toggle('active', t.dataset.style === state.estilo));
+        const titleEl = document.getElementById('pageTitle');
+        const bcEl = document.getElementById('breadcrumbCurrent');
+        if (state.estilo) {
+          titleEl.textContent = `Estilo: ${state.estilo}`;
+          bcEl.textContent = state.estilo;
+        } else if (state.brands.length === 1) {
+          titleEl.textContent = `Marca: ${state.brands[0]}`;
+          bcEl.textContent = state.brands[0];
+        } else {
+          titleEl.textContent = 'Catálogo Completo';
+          bcEl.textContent = 'Tienda';
+        }
+      };
+
+      styleTabs.forEach((tab) => {
+        tab.addEventListener('click', () => {
+          state.estilo = tab.dataset.style;
+          render();
+        });
+      });
+
+      document.getElementById('resetFiltersBtn').addEventListener('click', () => {
+        state.estilo = '';
+        state.q = '';
+        state.cats.length = 0;
+        state.brands.length = 0;
+        state.wheels.length = 0;
+        state.minPrice = '';
+        state.maxPrice = '';
+        searchEl.value = '';
+        document.getElementById('minPriceInput').value = '';
+        document.getElementById('maxPriceInput').value = '';
+        document.querySelectorAll('#filterSidebar input[type="checkbox"]').forEach((c) => (c.checked = false));
+        history.replaceState(null, '', 'tienda.html');
+        render();
+      });
+
+      function render() {
+        syncTabs();
+        let list = window.PRODUCTS.filter((p) => {
+          if (state.estilo && !(p.styles || []).includes(state.estilo)) return false;
+          if (state.cats.length && !state.cats.includes(p.category)) return false;
+          if (state.brands.length && !state.brands.includes(p.brand)) return false;
+          if (state.wheels.length && !state.wheels.includes(p.wheelSize)) return false;
+          if (state.minPrice !== '' && p.price < Number(state.minPrice)) return false;
+          if (state.maxPrice !== '' && p.price > Number(state.maxPrice)) return false;
+          if (state.q.trim()) {
+            const q = state.q.trim().toLowerCase();
+            const hay = `${p.name} ${p.brand} ${p.category} ${p.subCategory || ''} ${(p.styles || []).join(' ')} ${p.short}`.toLowerCase();
+            if (!hay.includes(q)) return false;
+          }
+          return true;
+        });
+
+        if (state.sort === 'price-asc') list = [...list].sort((a, b) => a.price - b.price);
+        else if (state.sort === 'price-desc') list = [...list].sort((a, b) => b.price - a.price);
+        else if (state.sort === 'name-asc') list = [...list].sort((a, b) => a.name.localeCompare(b.name));
+        else list = [...list].sort((a, b) => Number(Boolean(b.featured)) - Number(Boolean(a.featured)));
+
+        document.getElementById('resultsCount').textContent = `Mostrando ${list.length} ${list.length === 1 ? 'producto' : 'productos'}`;
+        const grid = document.getElementById('catalogGrid');
+        if (!list.length) {
+          grid.innerHTML = `
+            <div style="grid-column:1/-1; padding:48px 20px; text-align:center; background:var(--bg-card); border:1px solid var(--border); border-radius:14px;">
+              <h3 style="font-size:2rem; margin-bottom:8px;">Sin resultados</h3>
+              <p style="color:var(--text-muted); margin-bottom:16px;">Probá quitar algún filtro para ver todo el stock disponible.</p>
+              <button class="btn btn-primary btn-sm" onclick="document.getElementById('resetFiltersBtn').click()">Ver todo el catálogo</button>
+            </div>
+          `;
+          return;
+        }
+        grid.innerHTML = list.map(window.DELTA.renderProductCard).join('');
+      }
+
+      render();
+    });
+  </script>
+</body>
+</html>

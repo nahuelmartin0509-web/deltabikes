@@ -1,416 +1,694 @@
-const PRODUCTS = [
-  {
-    id: 1,
-    name: 'Bicicleta MTB Nordic X3.0 R29 (Negro / Flúor)',
-    category: 'Bicicletas',
-    price: 489900,
-    badge: '6 Cuotas S/I',
-    image: 'CATALOGO/SaveClip.App_476347917_1150125873270883_7291584996204525789_n.jpg',
-    short: 'Cuadro de aluminio liviano, rodado 29, 21 velocidades y frenos a disco mecánicos.',
-    specs: [
-      'Rodado 29 con cubiertas MTB de alto agarre',
-      'Cuadro de aluminio Nordic X3.0 con cableado interno',
-      'Transmisión de 21 velocidades SLP',
-      'Horquilla con suspensión delantera',
-      'Frenos a disco mecánicos delantero y trasero'
-    ]
-  },
-  {
-    id: 2,
-    name: 'Bicicleta MTB Nordic X3.0 R29 (Blanco / Rojo)',
-    category: 'Bicicletas',
-    price: 489900,
-    badge: 'Más Vendida',
-    image: 'CATALOGO/SaveClip.App_476923727_1150125929937544_8431805859247239153_n.jpg',
-    short: 'Edición Blanco Perlado. Ideal para ciudad, ripio y senderos con máxima estabilidad.',
-    specs: [
-      'Rodado 29 con llantas doble pared de aluminio',
-      'Cuadro de aluminio hidroformado talle M / L',
-      '21 velocidades con cambios indexados',
-      'Suspensión delantera de largo recorrido',
-      'Entrega calibrada y lista para rodar'
-    ]
-  },
-  {
-    id: 3,
-    name: 'Moto Eléctrica Urbana SK8 / Keen',
-    category: 'Motos Eléctricas',
-    price: 1150000,
-    badge: 'Cero Nafta ⚡',
-    image: 'CATALOGO/SaveClip.App_502613006_18156068191367764_7778396831417020343_n.jpg',
-    short: 'Movilidad 100% eléctrica con canasto delantero, espejos, luces LED y asiento doble.',
-    specs: [
-      'Motor eléctrico silencioso de bajo consumo',
-      'Autonomía urbana de hasta 45 km por carga',
-      'Canasto delantero metálico + respaldo trasero',
-      'Iluminación LED completa, guiños y bocina',
-      'Disponible en color Negro y Rojo'
-    ]
-  },
-  {
-    id: 4,
-    name: 'Monopatín Eléctrico Delta Pro 500W',
-    category: 'Monopatines',
-    price: 649000,
-    badge: 'Plegable',
-    image: 'CATALOGO/monopatin-electrico-delta.jpg',
-    short: 'Compacto, plegable en 3 segundos y con batería de litio de carga rápida.',
-    specs: [
-      'Motor brushless 500W (hasta 32 km/h)',
-      'Autonomía de 35 a 40 km según terreno',
-      'Ruedas antipinchazos de 10 pulgadas',
-      'Display digital con 3 modos de conducción',
-      'Freno a disco trasero + freno regenerativo'
-    ]
-  },
-  {
-    id: 5,
-    name: 'Triciclo Eléctrico Cargo & Paseo',
-    category: 'Triciclos Eléctricos',
-    price: 1480000,
-    badge: 'Estabilidad Total',
-    image: 'CATALOGO/triciclo-electrico-delta.jpg',
-    short: 'Máximo confort y equilibrio en 3 ruedas con amplio canasto trasero y marcha atrás.',
-    specs: [
-      'Motor 650W con diferencial trasero y reversa',
-      'Asiento ergonómico acolchado con respaldo',
-      'Amplia cesta trasera portaobjetos',
-      'Suspensión reforzada y freno de estacionamiento',
-      'Ideal para ciudad, paseos y compras diarias'
-    ]
-  },
-  {
-    id: 6,
-    name: 'Kit Seguridad MTB: Casco + Guantes + Luces LED',
-    category: 'Accesorios',
-    price: 84900,
-    badge: 'Combo Promo',
-    image: 'CATALOGO/kit-casco-guantes-luces.jpg',
-    short: 'Combo completo para salir equipado: casco ventilado, guantes antideslizantes y luces USB.',
-    specs: [
-      'Casco MTB In-Mold regulable con visera',
-      'Guantes cortos acolchados con gel antideslizante',
-      'Set de luz delantera y trasera recargables por USB',
-      'Compatible con bicicletas, monopatines y motos',
-      'Envío gratis en compras superiores a $120.000'
-    ]
-  }
-];
+/* =====================================================================
+   DELTA BIKES — Motor Compartido (Shell, Navegación, Tarjetas, Carrito,
+   Reels, Botón de Arrepentimiento y Estimador de Envíos)
+   ===================================================================== */
 
-const state = {
-  category: 'Todos',
-  search: '',
-  sort: 'featured',
-  cart: JSON.parse(localStorage.getItem('delta_bikes_cart') || '[]')
-};
+(function () {
+  const CFG = window.STORE_CONFIG;
+  const CART_KEY = 'delta_bikes_cart_v2';
 
-const formatARS = (num) =>
-  new Intl.NumberFormat('es-AR', {
-    style: 'currency',
-    currency: 'ARS',
-    maximumFractionDigits: 0
-  }).format(num);
+  const formatARS = (n) =>
+    new Intl.NumberFormat('es-AR', {
+      style: 'currency',
+      currency: 'ARS',
+      maximumFractionDigits: 0
+    }).format(Math.round(n));
 
-const productsGrid = document.getElementById('productsGrid');
-const resultsCount = document.getElementById('resultsCount');
-const clearFiltersBtn = document.getElementById('clearFiltersBtn');
-const filterPills = document.querySelectorAll('.pill');
-const sortSelect = document.getElementById('sortSelect');
-const headerSearch = document.getElementById('headerSearch');
-const cartBadge = document.getElementById('cartBadge');
-const cartDrawerBackdrop = document.getElementById('cartDrawerBackdrop');
-const cartItemsEl = document.getElementById('cartItems');
-const cartSubtotalEl = document.getElementById('cartSubtotal');
-const cartTransferEl = document.getElementById('cartTransfer');
-const cartCuotasEl = document.getElementById('cartCuotas');
-const productModal = document.getElementById('productModal');
-const modalBody = document.getElementById('modalBody');
-const toastEl = document.getElementById('toast');
+  const transferPrice = (price) => price * (1 - CFG.transferDiscount);
+  const installmentPrice = (price) => price / CFG.installments;
+  const qrPrice = (price) => transferPrice(price) * (1 + CFG.qrSurcharge);
+  const depositPrice = (price) => price * CFG.depositPercent;
 
-function showToast(msg) {
-  toastEl.textContent = msg;
-  toastEl.classList.add('show');
-  clearTimeout(showToast._t);
-  showToast._t = setTimeout(() => toastEl.classList.remove('show'), 2400);
-}
+  const loadCart = () => {
+    try {
+      return JSON.parse(localStorage.getItem(CART_KEY) || '[]');
+    } catch {
+      return [];
+    }
+  };
 
-function getFilteredProducts() {
-  let list = PRODUCTS.filter((p) => {
-    const matchCat = state.category === 'Todos' || p.category === state.category;
-    const q = state.search.trim().toLowerCase();
-    const matchSearch =
-      !q ||
-      p.name.toLowerCase().includes(q) ||
-      p.category.toLowerCase().includes(q) ||
-      p.short.toLowerCase().includes(q);
-    return matchCat && matchSearch;
-  });
+  const saveCart = (cart) => {
+    localStorage.setItem(CART_KEY, JSON.stringify(cart));
+  };
 
-  if (state.sort === 'price-asc') {
-    list = [...list].sort((a, b) => a.price - b.price);
-  } else if (state.sort === 'price-desc') {
-    list = [...list].sort((a, b) => b.price - a.price);
-  }
-  return list;
-}
+  let cart = loadCart();
 
-function renderProducts() {
-  const list = getFilteredProducts();
-  resultsCount.textContent = `Mostrando ${list.length} ${list.length === 1 ? 'producto' : 'productos'}`;
-  clearFiltersBtn.classList.toggle('hidden', state.category === 'Todos' && !state.search.trim());
-
-  if (list.length === 0) {
-    productsGrid.innerHTML = `
-      <div style="grid-column: 1 / -1; text-align: center; padding: 48px 20px; background: #fff; border-radius: 14px; border: 1px solid #e5e7eb;">
-        <h3 style="margin-bottom: 8px;">No encontramos productos con ese criterio</h3>
-        <p style="color: #6b7280; margin-bottom: 16px;">Probá limpiando los filtros o escribiendo otra búsqueda.</p>
-        <button class="btn btn-primary" onclick="resetFilters()">Ver todo el catálogo</button>
-      </div>
-    `;
-    return;
+  function activePage() {
+    const p = (location.pathname.split('/').pop() || 'index.html').toLowerCase();
+    return p === '' ? 'index.html' : p;
   }
 
-  productsGrid.innerHTML = list
-    .map(
-      (p) => `
-      <article class="product-card">
-        <div class="product-media">
-          <img src="${p.image}" alt="${p.name}" loading="lazy" />
-          <span class="product-tag">${p.category}</span>
-          ${p.badge ? `<span class="product-badge-promo">${p.badge}</span>` : ''}
-        </div>
-        <div class="product-body">
-          <h3 class="product-title">${p.name}</h3>
-          <p class="product-short">${p.short}</p>
-          <div class="product-pricing">
-            <div class="price-main">${formatARS(p.price)}</div>
-            <div class="price-cuotas">6 cuotas sin interés de ${formatARS(Math.round(p.price / 6))}</div>
+  /* -------------------- HEADER & FOOTER SHELL -------------------- */
+  function renderShell() {
+    const page = activePage();
+    const isActive = (f) => (page === f ? 'active' : '');
+
+    const headerMount = document.getElementById('siteHeaderMount');
+    if (headerMount) {
+      headerMount.innerHTML = `
+        <div class="marquee-bar" aria-label="Promociones y envíos">
+          <div class="marquee-track">
+            <span>${Math.round(CFG.transferDiscount * 100)}% OFF con transferencia o depósito</span>
+            <span>Hasta ${CFG.installments} cuotas sin interés</span>
+            <span>Envíos asegurados a todo el país (Andreani · Vía Cargo · Correo Argentino)</span>
+            <span>Armadas y calibradas en nuestro taller de ${CFG.city}</span>
+            <span>30% de seña para reservar vehículos eléctricos</span>
+            <span>${Math.round(CFG.transferDiscount * 100)}% OFF con transferencia o depósito</span>
+            <span>Hasta ${CFG.installments} cuotas sin interés</span>
+            <span>Envíos asegurados a todo el país (Andreani · Vía Cargo · Correo Argentino)</span>
+            <span>Armadas y calibradas en nuestro taller de ${CFG.city}</span>
+            <span>30% de seña para reservar vehículos eléctricos</span>
           </div>
-          <div class="product-actions">
-            <button class="btn-card-outline" onclick="openProductModal(${p.id})">Ver detalle</button>
-            <button class="btn-card-add" onclick="addToCart(${p.id})">Agregar</button>
+        </div>
+
+        <header class="site-header">
+          <div class="container header-inner">
+            <a href="index.html" class="brand" aria-label="Delta Bikes Inicio">
+              <img src="LOGO/SaveClip.App_933948682_18215024206367764_1403463614910785456_n.png" alt="Logo Delta Bikes" class="brand-logo" />
+              <div class="brand-wordmark">
+                <span class="brand-title">DELTA <span>BIKES</span></span>
+                <span class="brand-sub">Tienda · Eléctrica · Taller</span>
+              </div>
+            </a>
+
+            <nav class="main-nav" aria-label="Navegación principal">
+              <div class="nav-item">
+                <a href="tienda.html" class="nav-link ${isActive('tienda.html')}">
+                  Tienda
+                  <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><path d="m6 9 6 6 6-6"/></svg>
+                </a>
+                <div class="megamenu">
+                  <div>
+                    <h4>Por Estilo</h4>
+                    <a href="tienda.html?estilo=Aventura">Aventura & MTB</a>
+                    <a href="tienda.html?estilo=Ciudad">Ciudad & Urbana</a>
+                    <a href="electrica.html">Movilidad Eléctrica</a>
+                    <a href="tienda.html?estilo=Habilidad">Habilidad / BMX</a>
+                  </div>
+                  <div>
+                    <h4>Marcas</h4>
+                    <a href="tienda.html?marca=Venzo">Venzo</a>
+                    <a href="tienda.html?marca=Volta">Volta</a>
+                    <a href="tienda.html?marca=Zion">Zion</a>
+                    <a href="tienda.html?marca=Raleigh">Raleigh</a>
+                    <a href="tienda.html?marca=Nordic">Nordic</a>
+                  </div>
+                  <div>
+                    <h4>Categorías</h4>
+                    <a href="tienda.html?cat=Bicicletas">Todas las Bicicletas</a>
+                    <a href="electrica.html">Motos, E-Bikes & Monopatines</a>
+                    <a href="accesorios.html">Accesorios & Repuestos</a>
+                    <a href="service.html">Taller & Alquiler</a>
+                  </div>
+                </div>
+              </div>
+
+              <div class="nav-item">
+                <a href="electrica.html" class="nav-link electric-link ${isActive('electrica.html')}">⚡ Movilidad Eléctrica</a>
+              </div>
+
+              <div class="nav-item">
+                <a href="accesorios.html" class="nav-link ${isActive('accesorios.html')}">Accesorios</a>
+              </div>
+
+              <div class="nav-item">
+                <a href="tienda.html?marca=Venzo" class="nav-link">Marcas</a>
+              </div>
+
+              <div class="nav-item">
+                <a href="service.html" class="nav-link ${isActive('service.html')}">Taller & Alquiler</a>
+              </div>
+            </nav>
+
+            <div class="header-actions">
+              <button class="icon-btn" id="toggleSearchBtn" aria-label="Buscar en la tienda">
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/></svg>
+              </button>
+
+              <button class="icon-btn cart-icon-btn" id="openCartBtn" aria-label="Abrir carrito">
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="9" cy="21" r="1"/><circle cx="20" cy="21" r="1"/><path d="M1 1h4l2.68 13.39a2 2 0 0 0 2 1.61h9.72a2 2 0 0 0 2-1.61L23 6H6"/></svg>
+                <span class="cart-badge" id="cartBadge">0</span>
+              </button>
+
+              <button class="icon-btn mobile-menu-btn" id="mobileMenuBtn" aria-label="Abrir menú">
+                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><line x1="3" y1="6" x2="21" y2="6"/><line x1="3" y1="12" x2="21" y2="12"/><line x1="3" y1="18" x2="21" y2="18"/></svg>
+              </button>
+            </div>
+          </div>
+
+          <div class="search-bar-panel" id="searchPanel">
+            <div class="container">
+              <form class="search-panel-form" id="globalSearchForm">
+                <input type="search" id="globalSearchInput" placeholder="Buscar Venzo, Volta, Zion, Raleigh, moto eléctrica, cascos..." aria-label="Buscar productos" />
+                <button type="submit" class="btn btn-primary btn-sm">Buscar</button>
+              </form>
+            </div>
+          </div>
+
+          <div class="mobile-nav" id="mobileNav">
+            <a href="index.html">Inicio</a>
+            <a href="tienda.html">Tienda completa</a>
+            <a href="tienda.html?estilo=Aventura">Aventura & MTB</a>
+            <a href="tienda.html?estilo=Ciudad">Ciudad & Urbana</a>
+            <a href="tienda.html?estilo=Habilidad">Habilidad / BMX</a>
+            <a href="electrica.html" class="electric-link">⚡ Movilidad Eléctrica</a>
+            <a href="accesorios.html">Accesorios & Repuestos</a>
+            <a href="service.html">Taller & Alquiler en Termas</a>
+          </div>
+        </header>
+      `;
+    }
+
+    const footerMount = document.getElementById('siteFooterMount');
+    if (footerMount) {
+      footerMount.innerHTML = `
+        <footer class="site-footer">
+          <div class="container">
+            <div class="footer-grid">
+              <div>
+                <a href="index.html" class="brand" style="margin-bottom: 14px;">
+                  <img src="LOGO/SaveClip.App_933948682_18215024206367764_1403463614910785456_n.png" alt="Logo Delta Bikes" class="brand-logo" />
+                  <div class="brand-wordmark">
+                    <span class="brand-title">DELTA <span>BIKES</span></span>
+                    <span class="brand-sub">${CFG.city}, ${CFG.province}</span>
+                  </div>
+                </a>
+                <p style="font-size: 0.86rem; color: var(--text-muted); margin-bottom: 16px; max-width: 340px;">
+                  Venta y alquiler de bicicletas, motos eléctricas, e-bikes, monopatines, triciclos y accesorios. Envíos asegurados a toda Argentina.
+                </p>
+                <div style="display: flex; flex-wrap: wrap; gap: 8px;">
+                  <a href="${CFG.instagramUrl}" target="_blank" rel="noopener" class="pay-pill">Instagram ${CFG.instagramHandle}</a>
+                  <a href="${CFG.whatsappUrl}" target="_blank" rel="noopener" class="pay-pill">WhatsApp Directo</a>
+                </div>
+              </div>
+
+              <div class="footer-col">
+                <h4>Tienda</h4>
+                <ul>
+                  <li><a href="tienda.html">Todo el catálogo</a></li>
+                  <li><a href="tienda.html?estilo=Aventura">Aventura / MTB</a></li>
+                  <li><a href="tienda.html?estilo=Ciudad">Ciudad / Urbana</a></li>
+                  <li><a href="tienda.html?estilo=Habilidad">Habilidad / BMX</a></li>
+                  <li><a href="electrica.html">Movilidad Eléctrica</a></li>
+                  <li><a href="accesorios.html">Accesorios & Repuestos</a></li>
+                </ul>
+              </div>
+
+              <div class="footer-col">
+                <h4>Marcas & Taller</h4>
+                <ul>
+                  <li><a href="tienda.html?marca=Venzo">Venzo</a></li>
+                  <li><a href="tienda.html?marca=Volta">Volta</a></li>
+                  <li><a href="tienda.html?marca=Zion">Zion</a></li>
+                  <li><a href="tienda.html?marca=Raleigh">Raleigh</a></li>
+                  <li><a href="tienda.html?marca=Nordic">Nordic</a></li>
+                  <li><a href="service.html">Service & Alquiler</a></li>
+                </ul>
+              </div>
+
+              <div class="footer-col">
+                <h4>Local & Contacto</h4>
+                <ul>
+                  <li>📍 ${CFG.address}</li>
+                  <li>🕒 ${CFG.hours}</li>
+                  <li>✉️ ${CFG.email}</li>
+                  <li>🚚 Andreani · Vía Cargo · Correo Argentino</li>
+                </ul>
+              </div>
+            </div>
+
+            <div class="payment-badges">
+              <span style="font-size: 0.72rem; text-transform: uppercase; letter-spacing: 0.08em; color: var(--text-muted); margin-right: 6px;">Medios de pago:</span>
+              <span class="pay-pill">Transferencia 15% OFF</span>
+              <span class="pay-pill">Mercado Pago</span>
+              <span class="pay-pill">Visa</span>
+              <span class="pay-pill">Mastercard</span>
+              <span class="pay-pill">Amex</span>
+              <span class="pay-pill">Naranja X</span>
+              <span class="pay-pill">Cabal</span>
+              <span class="pay-pill">Pago Fácil</span>
+              <span class="pay-pill">Rapipago</span>
+              <span class="pay-pill">QR WhatsApp</span>
+            </div>
+
+            <div class="footer-bottom">
+              <span>© 2026 Delta Bikes Bicicletería · Maqueta E-Commerce Nacional</span>
+              <div style="display: flex; align-items: center; gap: 12px; flex-wrap: wrap;">
+                <a href="https://www.argentina.gob.ar/produccion/defensadelconsumidor" target="_blank" rel="noopener" style="text-decoration: underline;">
+                  Defensa de las y los consumidores
+                </a>
+                <button class="regret-btn" id="openRegretBtn">Botón de arrepentimiento</button>
+              </div>
+            </div>
+          </div>
+        </footer>
+
+        <a href="${CFG.whatsappUrl}" target="_blank" rel="noopener" class="whatsapp-float" aria-label="Hablar por WhatsApp">
+          <svg width="28" height="28" viewBox="0 0 24 24" fill="currentColor"><path d="M12.031 2c-5.516 0-9.969 4.453-9.969 9.969 0 1.766.469 3.484 1.344 5l-1.406 5.156 5.281-1.375c1.469.797 3.109 1.219 4.75 1.219 5.516 0 9.969-4.453 9.969-9.969S17.547 2 12.031 2zm5.813 14.125c-.25.703-1.438 1.344-2 1.422-.531.078-1.203.109-1.938-.125-.453-.141-1.031-.328-1.766-.656-3.094-1.344-5.109-4.469-5.266-4.672-.156-.203-1.266-1.688-1.266-3.219s.797-2.281 1.078-2.594c.281-.313.609-.391.813-.391.203 0 .406.016.578.016.188 0 .438-.078.688.531.25.609.859 2.094.938 2.25.078.156.125.344.016.547-.109.203-.156.344-.313.531-.156.188-.328.406-.469.547-.156.156-.313.328-.141.641.172.313.781 1.297 1.672 2.094 1.156 1.031 2.125 1.344 2.438 1.5.313.156.484.125.672-.078.188-.203.781-.906.984-1.219.203-.313.422-.266.703-.156.281.109 1.797.844 2.109 1 .313.156.516.234.594.359.078.125.078.734-.172 1.438z"/></svg>
+        </a>
+
+        <!-- Cart Drawer -->
+        <div class="backdrop drawer-backdrop" id="cartBackdrop" aria-hidden="true">
+          <aside class="cart-drawer" role="dialog" aria-modal="true" aria-label="Carrito de compras">
+            <div class="cart-head">
+              <h3>Tu Carrito</h3>
+              <button class="close-x" id="closeCartBtn" aria-label="Cerrar carrito">&times;</button>
+            </div>
+            <div class="cart-items" id="cartItems"></div>
+            <div id="cartUpsellMount"></div>
+            <div class="cart-foot">
+              <div class="total-line">
+                <span>Precio de lista</span>
+                <strong id="cartListTotal">$0</strong>
+              </div>
+              <div class="total-line highlight">
+                <span>Transferencia (${Math.round(CFG.transferDiscount * 100)}% OFF)</span>
+                <strong id="cartTransferTotal">$0</strong>
+              </div>
+              <div class="total-line">
+                <span>${CFG.installments} cuotas sin interés de</span>
+                <strong id="cartCuotasTotal">$0</strong>
+              </div>
+              <div id="cartFreeShipNote" style="font-size: 0.76rem; color: var(--electric); margin: 8px 0 14px;"></div>
+              <button class="btn btn-primary btn-full" id="checkoutWaBtn">Finalizar Pedido por WhatsApp</button>
+            </div>
+          </aside>
+        </div>
+
+        <!-- Reel Modal -->
+        <div class="backdrop modal-backdrop" id="reelModal" aria-hidden="true">
+          <div class="modal-box reel-modal-box" role="dialog" aria-modal="true" aria-label="Reproductor de Reel">
+            <button class="close-x" id="closeReelModal" style="position: absolute; top: 8px; right: 14px; z-index: 5;" aria-label="Cerrar">&times;</button>
+            <div id="reelModalBody"></div>
+          </div>
+        </div>
+
+        <!-- Regret Button Modal (Ley Defensa al Consumidor) -->
+        <div class="backdrop modal-backdrop" id="regretModal" aria-hidden="true">
+          <div class="modal-box" role="dialog" aria-modal="true" aria-label="Botón de arrepentimiento">
+            <button class="close-x" id="closeRegretModal" style="position: absolute; top: 14px; right: 18px;" aria-label="Cerrar">&times;</button>
+            <span class="eyebrow">Defensa del Consumidor</span>
+            <h2 style="font-size: 2.2rem; margin-bottom: 10px;">Botón de Arrepentimiento</h2>
+            <p style="font-size: 0.88rem; color: var(--text-soft); margin-bottom: 18px;">
+              Tenés hasta 10 días corridos desde la recepción de tu compra para revocarla sin costo (Res. 424/2020). Dejanos tus datos y te respondemos con tu código de gestión.
+            </p>
+            <form id="regretForm" style="display: flex; flex-direction: column; gap: 12px;">
+              <input type="text" required placeholder="Número de pedido o comprobante" style="padding: 11px 14px; border-radius: 8px; background: var(--bg); border: 1px solid var(--border-strong);" />
+              <input type="text" required placeholder="Nombre completo" style="padding: 11px 14px; border-radius: 8px; background: var(--bg); border: 1px solid var(--border-strong);" />
+              <input type="email" required placeholder="Correo electrónico" style="padding: 11px 14px; border-radius: 8px; background: var(--bg); border: 1px solid var(--border-strong);" />
+              <button type="submit" class="btn btn-primary btn-full">Solicitar revocación</button>
+            </form>
+          </div>
+        </div>
+
+        <div class="toast" id="toast"></div>
+      `;
+    }
+
+    bindShellEvents();
+    updateCartUI();
+  }
+
+  /* -------------------- TOAST -------------------- */
+  function showToast(msg) {
+    const el = document.getElementById('toast');
+    if (!el) return;
+    el.textContent = msg;
+    el.classList.add('show');
+    clearTimeout(showToast._timer);
+    showToast._timer = setTimeout(() => el.classList.remove('show'), 2500);
+  }
+
+  /* -------------------- PRODUCT CARD RENDERER -------------------- */
+  function renderProductCard(p) {
+    const detailUrl = `producto.html?slug=${encodeURIComponent(p.slug)}`;
+    const badgeClass = p.isElectric ? 'badge-electric' : 'badge-orange';
+    const cardClass = p.isElectric ? 'product-card electric-card' : 'product-card';
+    const swatches = (p.colors || [])
+      .slice(0, 4)
+      .map((c) => `<span class="swatch-dot" title="${c.name}" style="background:${c.hex}"></span>`)
+      .join('');
+
+    return `
+      <article class="${cardClass}">
+        <a href="${detailUrl}" class="product-media">
+          <img src="${p.image}" alt="${p.name}" loading="lazy" />
+          <div class="card-badges">
+            <span class="badge badge-dark">${p.brand}</span>
+            ${p.badge ? `<span class="badge ${badgeClass}">${p.badge}</span>` : ''}
+          </div>
+        </a>
+        <div class="product-body">
+          <div class="product-meta">
+            <span>${p.subCategory || p.category}</span>
+            <span>${p.wheelSize || ''}</span>
+          </div>
+          <a href="${detailUrl}" class="product-title">${p.name}</a>
+          ${swatches ? `<div class="swatches">${swatches}</div>` : ''}
+          <div class="price-block">
+            <div class="price-transfer">${formatARS(transferPrice(p.price))}</div>
+            <div class="price-transfer-note">con transferencia (${Math.round(CFG.transferDiscount * 100)}% OFF)</div>
+            <div class="price-list-line">Lista <strong>${formatARS(p.price)}</strong> · ${CFG.installments} cuotas s/i de <strong>${formatARS(installmentPrice(p.price))}</strong></div>
+          </div>
+          ${p.stockNote ? `<div class="stock-urgency">${p.stockNote}</div>` : ''}
+          <div class="card-actions">
+            <a href="${detailUrl}" class="btn btn-outline btn-sm">${p.isElectric ? 'Ver y reservar' : 'Ver opciones'}</a>
+            <button class="btn ${p.isElectric ? 'btn-electric' : 'btn-primary'} btn-sm" data-add-id="${p.id}">+ Carrito</button>
           </div>
         </div>
       </article>
-    `
-    )
-    .join('');
-}
+    `;
+  }
 
-function setCategory(cat) {
-  state.category = cat;
-  filterPills.forEach((btn) => {
-    btn.classList.toggle('active', btn.dataset.filter === cat);
-  });
-  renderProducts();
-}
+  /* -------------------- REELS RENDERER -------------------- */
+  function renderReels(containerId) {
+    const mount = document.getElementById(containerId);
+    if (!mount || !window.REELS) return;
 
-window.resetFilters = function () {
-  state.category = 'Todos';
-  state.search = '';
-  headerSearch.value = '';
-  sortSelect.value = 'featured';
-  state.sort = 'featured';
-  setCategory('Todos');
-};
+    mount.innerHTML = window.REELS.map((r) => {
+      if (r.status === 'soon') {
+        return `
+          <div class="reel-card reel-soon">
+            <div class="reel-soon-title">${r.soonTitle || 'PRÓXIMAMENTE'}</div>
+            <div class="reel-soon-sub">${r.soonSub || 'Nuevo contenido'}</div>
+            <div class="reel-progress"><span style="width:${r.progress || 60}%"></span></div>
+          </div>
+        `;
+      }
+      return `
+        <button class="reel-card" type="button" data-reel-id="${r.id}" aria-label="Ver reel: ${r.title}">
+          <img src="${r.cover}" alt="${r.title}" loading="lazy" />
+          <div class="reel-overlay">
+            <span class="reel-play-btn">
+              <svg width="22" height="22" viewBox="0 0 24 24" fill="currentColor"><polygon points="6 3 20 12 6 21 6 3"/></svg>
+            </span>
+            <div class="reel-title">${r.title}</div>
+            <div class="reel-handle">${r.handle}</div>
+          </div>
+        </button>
+      `;
+    }).join('');
 
-filterPills.forEach((btn) => {
-  btn.addEventListener('click', () => setCategory(btn.dataset.filter));
-});
+    mount.querySelectorAll('[data-reel-id]').forEach((btn) => {
+      btn.addEventListener('click', () => openReelModal(btn.dataset.reelId));
+    });
+  }
 
-document.querySelectorAll('[data-category], [data-footer-cat]').forEach((el) => {
-  el.addEventListener('click', () => {
-    const cat = el.dataset.category || el.dataset.footerCat;
-    setCategory(cat);
-    document.getElementById('catalogo').scrollIntoView({ behavior: 'smooth' });
-  });
-});
+  function openReelModal(reelId) {
+    const r = (window.REELS || []).find((item) => item.id === reelId);
+    const modal = document.getElementById('reelModal');
+    const body = document.getElementById('reelModalBody');
+    if (!r || !modal || !body) return;
 
-headerSearch.addEventListener('input', (e) => {
-  state.search = e.target.value;
-  renderProducts();
-});
+    const targetHref = r.productSlug
+      ? `producto.html?slug=${encodeURIComponent(r.productSlug)}`
+      : r.customHref || CFG.instagramUrl;
 
-sortSelect.addEventListener('change', (e) => {
-  state.sort = e.target.value;
-  renderProducts();
-});
-
-clearFiltersBtn.addEventListener('click', window.resetFilters);
-
-// Modal Logic
-window.openProductModal = function (id) {
-  const p = PRODUCTS.find((item) => item.id === id);
-  if (!p) return;
-
-  modalBody.innerHTML = `
-    <div class="modal-body-grid">
-      <img src="${p.image}" alt="${p.name}" class="modal-img" />
-      <div>
-        <span class="eyebrow">${p.category}</span>
-        <h2 id="modalTitle" style="font-size: 1.6rem; margin-bottom: 10px;">${p.name}</h2>
-        <div class="price-main" style="margin-bottom: 4px;">${formatARS(p.price)}</div>
-        <div class="price-cuotas" style="margin-bottom: 14px;">
-          6 cuotas sin interés de ${formatARS(Math.round(p.price / 6))} • 10% OFF transf: ${formatARS(Math.round(p.price * 0.9))}
-        </div>
-        <p style="color: #4b5563; font-size: 0.94rem;">${p.short}</p>
-        <ul class="modal-specs">
-          ${p.specs.map((s) => `<li>${s}</li>`).join('')}
-        </ul>
-        <div style="display: flex; gap: 10px; flex-wrap: wrap;">
-          <button class="btn btn-primary" style="flex: 1;" onclick="addToCart(${p.id}); closeModal();">
-            Agregar al carrito
-          </button>
-          <a href="https://wa.me/message/T2E2MSMTSZFHD1" target="_blank" rel="noopener" class="btn btn-accent">
-            Consultar
-          </a>
-        </div>
+    body.innerHTML = `
+      <div class="reel-modal-media">
+        ${
+          r.videoUrl
+            ? `<video src="${r.videoUrl}" poster="${r.cover}" controls autoplay playsinline></video>`
+            : `<img src="${r.cover}" alt="${r.title}" />`
+        }
       </div>
-    </div>
-  `;
-
-  productModal.classList.add('open');
-  productModal.setAttribute('aria-hidden', 'false');
-};
-
-window.closeModal = function () {
-  productModal.classList.remove('open');
-  productModal.setAttribute('aria-hidden', 'true');
-};
-
-document.getElementById('closeModalBtn').addEventListener('click', window.closeModal);
-productModal.addEventListener('click', (e) => {
-  if (e.target === productModal) window.closeModal();
-});
-
-// Cart Logic
-function saveCart() {
-  localStorage.setItem('delta_bikes_cart', JSON.stringify(state.cart));
-}
-
-window.addToCart = function (id) {
-  const existing = state.cart.find((item) => item.id === id);
-  if (existing) {
-    existing.qty += 1;
-  } else {
-    state.cart.push({ id, qty: 1 });
-  }
-  saveCart();
-  renderCart();
-  showToast('Producto agregado al carrito');
-};
-
-window.updateQty = function (id, delta) {
-  const item = state.cart.find((i) => i.id === id);
-  if (!item) return;
-  item.qty += delta;
-  if (item.qty <= 0) {
-    state.cart = state.cart.filter((i) => i.id !== id);
-  }
-  saveCart();
-  renderCart();
-};
-
-window.removeFromCart = function (id) {
-  state.cart = state.cart.filter((i) => i.id !== id);
-  saveCart();
-  renderCart();
-};
-
-function renderCart() {
-  const totalItems = state.cart.reduce((sum, i) => sum + i.qty, 0);
-  cartBadge.textContent = totalItems;
-
-  if (state.cart.length === 0) {
-    cartItemsEl.innerHTML = `
-      <div style="text-align: center; padding: 40px 10px; color: #6b7280;">
-        <p style="font-size: 2rem; margin-bottom: 8px;">🛒</p>
-        <p style="font-weight: 600;">Tu carrito está vacío</p>
-        <p style="font-size: 0.85rem; margin-top: 4px;">Agregá bicicletas, vehículos eléctricos o accesorios para cotizar tu compra.</p>
+      <div style="padding: 4px 8px 6px;">
+        <h3 style="font-size: 1.65rem; margin-bottom: 4px;">${r.title}</h3>
+        <p style="font-size: 0.84rem; color: var(--text-soft); margin-bottom: 14px;">${r.caption || ''}</p>
+        <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 8px;">
+          <a href="${targetHref}" class="btn btn-primary btn-sm">${r.ctaLabel || 'Ver producto'}</a>
+          <a href="${r.igUrl || CFG.instagramUrl}" target="_blank" rel="noopener" class="btn btn-outline btn-sm">Ver en Instagram</a>
+        </div>
       </div>
     `;
-    cartSubtotalEl.textContent = '$0';
-    cartTransferEl.textContent = '$0';
-    cartCuotasEl.textContent = '$0';
-    return;
+    modal.classList.add('open');
+    modal.setAttribute('aria-hidden', 'false');
   }
 
-  let subtotal = 0;
-  cartItemsEl.innerHTML = state.cart
-    .map((entry) => {
-      const p = PRODUCTS.find((prod) => prod.id === entry.id);
-      if (!p) return '';
-      subtotal += p.price * entry.qty;
-      return `
-        <div class="cart-item">
-          <img src="${p.image}" alt="${p.name}" />
-          <div>
-            <div class="cart-item-title">${p.name}</div>
-            <div class="cart-item-price">${formatARS(p.price)} c/u</div>
-            <div class="qty-controls">
-              <button class="qty-btn" onclick="updateQty(${p.id}, -1)">-</button>
-              <span>${entry.qty}</span>
-              <button class="qty-btn" onclick="updateQty(${p.id}, 1)">+</button>
-            </div>
-          </div>
-          <button class="cart-remove" onclick="removeFromCart(${p.id})">Quitar</button>
+  /* -------------------- CART OPERATIONS -------------------- */
+  function addToCart(id, qty = 1, variant = '') {
+    const p = window.PRODUCTS.find((item) => item.id === Number(id));
+    if (!p) return;
+    const key = `${p.id}|${variant}`;
+    const existing = cart.find((c) => c.key === key);
+    if (existing) existing.qty += qty;
+    else cart.push({ key, id: p.id, qty, variant });
+    saveCart(cart);
+    updateCartUI();
+    showToast(`Agregado: ${p.name}`);
+  }
+
+  function updateCartQty(key, delta) {
+    const item = cart.find((c) => c.key === key);
+    if (!item) return;
+    item.qty += delta;
+    if (item.qty <= 0) cart = cart.filter((c) => c.key !== key);
+    saveCart(cart);
+    updateCartUI();
+  }
+
+  function removeCartItem(key) {
+    cart = cart.filter((c) => c.key !== key);
+    saveCart(cart);
+    updateCartUI();
+  }
+
+  function updateCartUI() {
+    const badge = document.getElementById('cartBadge');
+    const itemsEl = document.getElementById('cartItems');
+    const upsellEl = document.getElementById('cartUpsellMount');
+    const listEl = document.getElementById('cartListTotal');
+    const transEl = document.getElementById('cartTransferTotal');
+    const cuotasEl = document.getElementById('cartCuotasTotal');
+    const shipNote = document.getElementById('cartFreeShipNote');
+
+    const totalQty = cart.reduce((s, i) => s + i.qty, 0);
+    if (badge) badge.textContent = totalQty;
+    if (!itemsEl) return;
+
+    if (cart.length === 0) {
+      itemsEl.innerHTML = `
+        <div style="text-align:center; padding: 48px 14px; color: var(--text-muted);">
+          <div style="font-size: 2.2rem; margin-bottom: 10px;">🛒</div>
+          <p style="font-weight: 700; color: #fff; margin-bottom: 6px;">Tu carrito está vacío</p>
+          <p style="font-size: 0.84rem; margin-bottom: 18px;">Elegí una bicicleta, vehículo eléctrico o accesorio para cotizar al instante.</p>
+          <a href="tienda.html" class="btn btn-primary btn-sm">Ir a la Tienda</a>
         </div>
       `;
-    })
-    .join('');
+      if (upsellEl) upsellEl.innerHTML = '';
+      if (listEl) listEl.textContent = '$0';
+      if (transEl) transEl.textContent = '$0';
+      if (cuotasEl) cuotasEl.textContent = '$0';
+      if (shipNote) shipNote.textContent = '';
+      return;
+    }
 
-  cartSubtotalEl.textContent = formatARS(subtotal);
-  cartTransferEl.textContent = formatARS(Math.round(subtotal * 0.9));
-  cartCuotasEl.textContent = formatARS(Math.round(subtotal / 6));
-}
+    let listSum = 0;
+    itemsEl.innerHTML = cart
+      .map((entry) => {
+        const p = window.PRODUCTS.find((x) => x.id === entry.id);
+        if (!p) return '';
+        listSum += p.price * entry.qty;
+        return `
+          <div class="cart-item">
+            <img src="${p.image}" alt="${p.name}" />
+            <div>
+              <div class="cart-item-title">${p.name}</div>
+              <div class="cart-item-sub">${entry.variant ? entry.variant + ' · ' : ''}${formatARS(transferPrice(p.price))} transf.</div>
+              <div class="cart-qty">
+                <button type="button" data-qty-key="${entry.key}" data-delta="-1">-</button>
+                <span>${entry.qty}</span>
+                <button type="button" data-qty-key="${entry.key}" data-delta="1">+</button>
+              </div>
+            </div>
+            <button type="button" data-remove-key="${entry.key}" style="color:#f87171; font-size:0.76rem; font-weight:700;">Quitar</button>
+          </div>
+        `;
+      })
+      .join('');
 
-function openCart() {
-  cartDrawerBackdrop.classList.add('open');
-  cartDrawerBackdrop.setAttribute('aria-hidden', 'false');
-}
+    // Upsell combo suggestion if kit is not in cart
+    const hasKit = cart.some((c) => c.id === 11);
+    if (upsellEl) {
+      upsellEl.innerHTML = hasKit
+        ? ''
+        : `
+          <div class="cart-upsell">
+            <div>
+              <strong style="color:#fff;">Completá tu salida</strong><br/>
+              Sumá Kit Casco + Guantes + Luces USB
+            </div>
+            <button class="btn btn-primary btn-sm" id="addUpsellBtn">+ Sumar</button>
+          </div>
+        `;
+      const ub = document.getElementById('addUpsellBtn');
+      if (ub) ub.addEventListener('click', () => addToCart(11, 1, 'Combo'));
+    }
 
-function closeCart() {
-  cartDrawerBackdrop.classList.remove('open');
-  cartDrawerBackdrop.setAttribute('aria-hidden', 'true');
-}
+    itemsEl.querySelectorAll('[data-qty-key]').forEach((b) => {
+      b.addEventListener('click', () => updateCartQty(b.dataset.qtyKey, Number(b.dataset.delta)));
+    });
+    itemsEl.querySelectorAll('[data-remove-key]').forEach((b) => {
+      b.addEventListener('click', () => removeCartItem(b.dataset.removeKey));
+    });
 
-document.getElementById('openCartBtn').addEventListener('click', openCart);
-document.getElementById('closeCartBtn').addEventListener('click', closeCart);
-cartDrawerBackdrop.addEventListener('click', (e) => {
-  if (e.target === cartDrawerBackdrop) closeCart();
-});
-
-// Shipping estimator
-document.getElementById('calcShippingBtn').addEventListener('click', () => {
-  const cp = document.getElementById('postalCodeInput').value.trim();
-  const out = document.getElementById('shippingResult');
-  if (!cp) {
-    out.textContent = 'Ingresá un código postal válido.';
-    return;
+    if (listEl) listEl.textContent = formatARS(listSum);
+    if (transEl) transEl.textContent = formatARS(transferPrice(listSum));
+    if (cuotasEl) cuotasEl.textContent = formatARS(installmentPrice(listSum));
+    if (shipNote) {
+      shipNote.textContent =
+        listSum >= CFG.freeShippingThreshold
+          ? '✓ Calificás para envío bonificado en accesorios.'
+          : `Sumá ${formatARS(CFG.freeShippingThreshold - listSum)} más para envío bonificado en accesorios.`;
+    }
   }
-  if (cp.startsWith('4220')) {
-    out.textContent = '✓ Retiro sin cargo en Termas de Río Hondo o envío en el día.';
-  } else {
-    out.textContent = `✓ Envío asegurado a CP ${cp} en 3 a 5 días hábiles ($18.500 aprox. o gratis en accesorios > $120.000).`;
+
+  function openCart() {
+    const bd = document.getElementById('cartBackdrop');
+    if (bd) {
+      bd.classList.add('open');
+      bd.setAttribute('aria-hidden', 'false');
+    }
   }
-});
 
-// WhatsApp Checkout
-document.getElementById('checkoutWhatsappBtn').addEventListener('click', () => {
-  if (state.cart.length === 0) {
-    showToast('Agregá al menos un producto al carrito');
-    return;
+  function closeCart() {
+    const bd = document.getElementById('cartBackdrop');
+    if (bd) {
+      bd.classList.remove('open');
+      bd.setAttribute('aria-hidden', 'true');
+    }
   }
-  window.open('https://wa.me/message/T2E2MSMTSZFHD1', '_blank', 'noopener');
-  showToast('Redirigiendo a WhatsApp de Delta Bikes...');
-});
 
-// Mobile Menu
-const mainNav = document.getElementById('mainNav');
-document.getElementById('mobileMenuBtn').addEventListener('click', () => {
-  mainNav.classList.toggle('open');
-});
+  /* -------------------- EVENTS -------------------- */
+  function bindShellEvents() {
+    const toggleSearch = document.getElementById('toggleSearchBtn');
+    const searchPanel = document.getElementById('searchPanel');
+    const searchForm = document.getElementById('globalSearchForm');
+    const searchInput = document.getElementById('globalSearchInput');
+    const mobileBtn = document.getElementById('mobileMenuBtn');
+    const mobileNav = document.getElementById('mobileNav');
+    const openCartBtn = document.getElementById('openCartBtn');
+    const closeCartBtn = document.getElementById('closeCartBtn');
+    const cartBackdrop = document.getElementById('cartBackdrop');
+    const checkoutWaBtn = document.getElementById('checkoutWaBtn');
+    const closeReel = document.getElementById('closeReelModal');
+    const reelModal = document.getElementById('reelModal');
+    const openRegret = document.getElementById('openRegretBtn');
+    const closeRegret = document.getElementById('closeRegretModal');
+    const regretModal = document.getElementById('regretModal');
+    const regretForm = document.getElementById('regretForm');
 
-// Init
-renderProducts();
-renderCart();
+    if (toggleSearch && searchPanel) {
+      toggleSearch.addEventListener('click', () => {
+        searchPanel.classList.toggle('open');
+        if (searchPanel.classList.contains('open') && searchInput) searchInput.focus();
+      });
+    }
+
+    if (searchForm && searchInput) {
+      searchForm.addEventListener('submit', (e) => {
+        e.preventDefault();
+        const q = searchInput.value.trim();
+        location.href = q ? `tienda.html?q=${encodeURIComponent(q)}` : 'tienda.html';
+      });
+    }
+
+    if (mobileBtn && mobileNav) {
+      mobileBtn.addEventListener('click', () => mobileNav.classList.toggle('open'));
+    }
+
+    if (openCartBtn) openCartBtn.addEventListener('click', openCart);
+    if (closeCartBtn) closeCartBtn.addEventListener('click', closeCart);
+    if (cartBackdrop) {
+      cartBackdrop.addEventListener('click', (e) => {
+        if (e.target === cartBackdrop) closeCart();
+      });
+    }
+
+    if (checkoutWaBtn) {
+      checkoutWaBtn.addEventListener('click', () => {
+        if (!cart.length) {
+          showToast('Agregá al menos un producto al carrito');
+          return;
+        }
+        window.open(CFG.whatsappUrl, '_blank', 'noopener');
+        showToast('Abriendo WhatsApp de Delta Bikes...');
+      });
+    }
+
+    if (closeReel && reelModal) {
+      closeReel.addEventListener('click', () => {
+        reelModal.classList.remove('open');
+        document.getElementById('reelModalBody').innerHTML = '';
+      });
+      reelModal.addEventListener('click', (e) => {
+        if (e.target === reelModal) {
+          reelModal.classList.remove('open');
+          document.getElementById('reelModalBody').innerHTML = '';
+        }
+      });
+    }
+
+    if (openRegret && regretModal) {
+      openRegret.addEventListener('click', () => regretModal.classList.add('open'));
+    }
+    if (closeRegret && regretModal) {
+      closeRegret.addEventListener('click', () => regretModal.classList.remove('open'));
+      regretModal.addEventListener('click', (e) => {
+        if (e.target === regretModal) regretModal.classList.remove('open');
+      });
+    }
+    if (regretForm && regretModal) {
+      regretForm.addEventListener('submit', (e) => {
+        e.preventDefault();
+        regretModal.classList.remove('open');
+        regretForm.reset();
+        showToast('Solicitud registrada (demo). Te contactamos por email.');
+      });
+    }
+
+    // Delegated add-to-cart
+    document.addEventListener('click', (e) => {
+      const btn = e.target.closest('[data-add-id]');
+      if (!btn) return;
+      addToCart(btn.dataset.addId, 1, btn.dataset.variant || '');
+    });
+
+    // Global Escape key to close any open modal or drawer
+    document.addEventListener('keydown', (e) => {
+      if (e.key !== 'Escape') return;
+      document.querySelectorAll('.backdrop.open').forEach((el) => {
+        el.classList.remove('open');
+        el.setAttribute('aria-hidden', 'true');
+      });
+      const rmb = document.getElementById('reelModalBody');
+      if (rmb) rmb.innerHTML = '';
+    });
+  }
+
+  /* -------------------- SHIPPING HELPER -------------------- */
+  function estimateShipping(cpRaw) {
+    const cp = (cpRaw || '').trim();
+    if (!cp || cp.length < 4) return 'Ingresá un código postal argentino válido (ej. 4220 o 1425).';
+    if (cp.startsWith('4220')) return '✓ Retiro sin cargo en Termas de Río Hondo o envío en el día.';
+    if (cp.startsWith('42')) return '✓ Envío en Santiago del Estero: 24–48 hs hábiles ($9.500 aprox. repuestos / expreso bicis).';
+    return `✓ Envío nacional asegurado a CP ${cp} por Andreani / Vía Cargo / Correo Argentino (3 a 6 días hábiles).`;
+  }
+
+  window.DELTA = {
+    formatARS,
+    transferPrice,
+    installmentPrice,
+    qrPrice,
+    depositPrice,
+    renderShell,
+    renderProductCard,
+    renderReels,
+    addToCart,
+    openCart,
+    showToast,
+    estimateShipping
+  };
+
+  document.addEventListener('DOMContentLoaded', renderShell);
+})();

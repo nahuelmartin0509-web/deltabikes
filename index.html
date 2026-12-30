@@ -3,370 +3,346 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Delta Bikes | Bicicletería, Movilidad Eléctrica y Accesorios — Termas de Río Hondo</title>
-  <meta name="description" content="Venta y alquiler de bicicletas MTB, motos eléctricas, monopatines, triciclos eléctricos y accesorios. Service profesional en Termas de Río Hondo y envíos a todo el país." />
+  <title>Delta Bikes | Tienda de Bicicletas, Movilidad Eléctrica &amp; Accesorios</title>
+  <meta name="description" content="Tienda online Delta Bikes en Termas de Río Hondo. Bicicletas Venzo, Volta, Zion, Raleigh y Nordic. Motos eléctricas, monopatines, triciclos, accesorios y service profesional con envíos a toda Argentina." />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Outfit:wght@600;700;800;900&display=swap" rel="stylesheet" />
+  <link href="https://fonts.googleapis.com/css2?family=Big+Shoulders+Display:wght@700;800;900&family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
   <link rel="stylesheet" href="styles.css" />
 </head>
 <body>
-  <!-- Top Announcement Bar -->
-  <div class="top-bar">
-    <div class="container top-bar-inner">
-      <span>🚚 <strong>Envíos a todo el país</strong></span>
-      <span class="divider">•</span>
-      <span>💳 <strong>Hasta 6 cuotas sin interés</strong> o 10% OFF por transferencia</span>
-      <span class="divider">•</span>
-      <span>📍 <strong>Termas de Río Hondo</strong> — Venta, Alquiler y Service</span>
-    </div>
-  </div>
+  <div id="siteHeaderMount"></div>
 
-  <!-- Header / Navbar -->
-  <header class="header" id="header">
-    <div class="container header-inner">
-      <a href="#inicio" class="brand">
-        <img src="LOGO/SaveClip.App_933948682_18215024206367764_1403463614910785456_n.png" alt="Logo Delta Bikes" class="brand-logo" />
-        <div class="brand-text">
-          <span class="brand-name">DELTA <strong>BIKES</strong></span>
-          <span class="brand-sub">Bicicletería &amp; Movilidad Eléctrica</span>
-        </div>
-      </a>
-
-      <nav class="nav" id="mainNav">
-        <a href="#catalogo" class="nav-link">Catálogo</a>
-        <a href="#categorias" class="nav-link">Categorías</a>
-        <a href="#servicios" class="nav-link">Service</a>
-        <a href="#alquiler" class="nav-link">Alquiler</a>
-        <a href="#contacto" class="nav-link">Contacto</a>
-      </nav>
-
-      <div class="header-actions">
-        <div class="search-box">
-          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/></svg>
-          <input type="search" id="headerSearch" placeholder="Buscar bici, moto, accesorio..." aria-label="Buscar productos" />
-        </div>
-
-        <button class="cart-btn" id="openCartBtn" aria-label="Abrir carrito">
-          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="9" cy="21" r="1"/><circle cx="20" cy="21" r="1"/><path d="M1 1h4l2.68 13.39a2 2 0 0 0 2 1.61h9.72a2 2 0 0 0 2-1.61L23 6H6"/></svg>
-          <span class="cart-badge" id="cartBadge">0</span>
-        </button>
-
-        <button class="mobile-menu-btn" id="mobileMenuBtn" aria-label="Menú">
-          <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="3" y1="6" x2="21" y2="6"/><line x1="3" y1="12" x2="21" y2="12"/><line x1="3" y1="18" x2="21" y2="18"/></svg>
-        </button>
-      </div>
-    </div>
-  </header>
-
-  <!-- Hero Section -->
-  <section class="hero" id="inicio">
-    <div class="hero-bg">
-      <img src="BANNER PRINCIPAL/Diseño_web_de_banner_profesional_76fc5fad.jpg" alt="Showroom Delta Bikes" />
-      <div class="hero-overlay"></div>
-    </div>
-    <div class="container hero-content">
-      <div class="hero-badge">⚡ Termas de Río Hondo • Envíos a toda Argentina</div>
-      <h1>Movilidad sobre ruedas para <span>cada camino</span></h1>
-      <p>Bicicletas MTB, motos eléctricas, monopatines, triciclos y accesorios con garantía oficial, financiación en cuotas y el mejor servicio técnico especializado.</p>
-      <div class="hero-ctas">
-        <a href="#catalogo" class="btn btn-primary">Explorar Catálogo</a>
-        <a href="https://wa.me/message/T2E2MSMTSZFHD1" target="_blank" rel="noopener" class="btn btn-outline">Asesoramiento por WhatsApp</a>
-      </div>
-      <div class="hero-stats">
-        <div class="stat-item">
-          <strong>6 Cuotas</strong>
-          <span>Sin interés</span>
-        </div>
-        <div class="stat-item">
-          <strong>10% OFF</strong>
-          <span>Transferencia / Efectivo</span>
-        </div>
-        <div class="stat-item">
-          <strong>Todo el País</strong>
-          <span>Envíos asegurados</span>
-        </div>
-        <div class="stat-item">
-          <strong>Service Pro</strong>
-          <span>Taller especializado</span>
-        </div>
-      </div>
-    </div>
-  </section>
-
-  <!-- Categories Strip -->
-  <section class="section categories-section" id="categorias">
-    <div class="container">
-      <div class="section-header">
-        <div>
-          <span class="eyebrow">Nuestras Líneas</span>
-          <h2>¿Qué estás buscando hoy?</h2>
-        </div>
-        <p class="section-desc">Seleccioná una categoría para filtrar el catálogo al instante.</p>
+  <main>
+    <!-- 1. HERO (LIMPIO Y DE ALTO IMPACTO) -->
+    <section class="hero">
+      <div class="hero-media">
+        <img src="BANNER PRINCIPAL/Diseño_web_de_banner_profesional_76fc5fad.jpg" alt="Showroom Delta Bikes" />
+        <div class="hero-overlay"></div>
       </div>
 
-      <div class="categories-grid">
-        <button class="cat-card" data-category="Bicicletas">
-          <span class="cat-icon">🚵</span>
-          <h3>Bicicletas MTB</h3>
-          <p>Rodado 29, urbanas y kids</p>
-        </button>
-        <button class="cat-card" data-category="Motos Eléctricas">
-          <span class="cat-icon">🛵</span>
-          <h3>Motos Eléctricas</h3>
-          <p>Cero emisiones, ágiles</p>
-        </button>
-        <button class="cat-card" data-category="Monopatines">
-          <span class="cat-icon">🛴</span>
-          <h3>Monopatines</h3>
-          <p>Plegables y urbanos</p>
-        </button>
-        <button class="cat-card" data-category="Triciclos Eléctricos">
-          <span class="cat-icon">⚡</span>
-          <h3>Triciclos Eléctricos</h3>
-          <p>Confort y estabilidad</p>
-        </button>
-        <button class="cat-card" data-category="Accesorios">
-          <span class="cat-icon">🪖</span>
-          <h3>Accesorios</h3>
-          <p>Cascos, luces y repuestos</p>
-        </button>
-      </div>
-    </div>
-  </section>
-
-  <!-- Main Catalog Section -->
-  <section class="section catalog-section" id="catalogo">
-    <div class="container">
-      <div class="catalog-top">
-        <div>
-          <span class="eyebrow">Tienda Online</span>
-          <h2>Catálogo Destacado</h2>
-        </div>
-
-        <div class="catalog-controls">
-          <div class="filter-pills" id="filterPills">
-            <button class="pill active" data-filter="Todos">Todos</button>
-            <button class="pill" data-filter="Bicicletas">Bicicletas</button>
-            <button class="pill" data-filter="Motos Eléctricas">Motos Eléctricas</button>
-            <button class="pill" data-filter="Monopatines">Monopatines</button>
-            <button class="pill" data-filter="Triciclos Eléctricos">Triciclos Eléctricos</button>
-            <button class="pill" data-filter="Accesorios">Accesorios</button>
+      <div class="container hero-single">
+        <div class="hero-copy">
+          <span class="hero-pill">⚡ Termas de Río Hondo • Envíos a toda Argentina</span>
+          <h1>Salí <span class="accent">rodando</span> a tu manera<br /><span class="accent-electric">hoy mismo</span></h1>
+          <p class="hero-sub">
+            Bicicletas Venzo, Volta, Zion, Raleigh y Nordic. Motos eléctricas, e-bikes, monopatines y accesorios con 15% OFF por transferencia, 6 cuotas sin interés y service oficial.
+          </p>
+          <div class="hero-ctas">
+            <a href="tienda.html" class="btn btn-primary">Explorar Tienda</a>
+            <a href="electrica.html" class="btn btn-outline-electric">⚡ Movilidad Eléctrica</a>
           </div>
+          <a href="https://www.instagram.com/deltabikess/" target="_blank" rel="noopener" class="hero-social-pill">
+            <span class="hero-social-dot"></span>
+            <strong>@deltabikess</strong> · +790 seguidores en Termas de Río Hondo
+          </a>
 
-          <div class="sort-wrapper">
-            <label for="sortSelect" class="sr-only">Ordenar por</label>
-            <select id="sortSelect" class="sort-select">
-              <option value="featured">Ordenar: Destacados</option>
-              <option value="price-asc">Menor precio</option>
-              <option value="price-desc">Mayor precio</option>
-            </select>
+          <div class="hero-quick-stats">
+            <div><strong>15% OFF</strong><span>Transferencia</span></div>
+            <div><strong>6 Cuotas</strong><span>Sin interés</span></div>
+            <div><strong>Todo el país</strong><span>Envío asegurado</span></div>
+            <div><strong>Service Pro</strong><span>Taller propio</span></div>
           </div>
         </div>
       </div>
+    </section>
 
-      <div class="results-meta">
-        <span id="resultsCount">Mostrando 6 productos</span>
-        <button class="clear-filters-btn hidden" id="clearFiltersBtn">Limpiar filtros</button>
-      </div>
-
-      <div class="products-grid" id="productsGrid">
-        <!-- Rendered dynamically by app.js -->
-      </div>
-    </div>
-  </section>
-
-  <!-- National Trust Features -->
-  <section class="trust-section">
-    <div class="container trust-grid">
-      <div class="trust-card">
-        <div class="trust-icon">📦</div>
-        <div>
-          <h4>Envíos a Todo el País</h4>
-          <p>Despachamos en 24/48 hs por expreso asegurado y correo con seguimiento a toda Argentina.</p>
-        </div>
-      </div>
-      <div class="trust-card">
-        <div class="trust-icon">💳</div>
-        <div>
-          <h4>Pagos y Financiación</h4>
-          <p>Mercado Pago, tarjetas en cuotas sin interés y 10% de descuento abonando por transferencia.</p>
-        </div>
-      </div>
-      <div class="trust-card">
-        <div class="trust-icon">🛡️</div>
-        <div>
-          <h4>Garantía &amp; Pre-entrega</h4>
-          <p>Cada bicicleta y vehículo eléctrico se entrega calibrado, revisado y con garantía escrita.</p>
-        </div>
-      </div>
-      <div class="trust-card">
-        <div class="trust-icon">💬</div>
-        <div>
-          <h4>Atención Directa</h4>
-          <p>Asesoramiento real por WhatsApp para elegir el rodado, talle o autonomía ideal para vos.</p>
-        </div>
-      </div>
-    </div>
-  </section>
-
-  <!-- Service & Taller Section -->
-  <section class="section service-section" id="servicios">
-    <div class="container service-grid">
-      <div class="service-image-wrap">
-        <img src="BANNER SERVICES/SaveClip.App_538860193_1337368561213279_485948798962770984_n.jpg_876ca2d0 (1).jpg" alt="Taller y Service Profesional Delta Bikes" />
-        <div class="service-float-badge">
-          <strong>Service Oficial</strong>
-          <span>Mecánica &amp; Eléctrica</span>
-        </div>
-      </div>
-      <div class="service-content">
-        <span class="eyebrow">Taller Especializado</span>
-        <h2>Service Profesional &amp; Mantenimiento</h2>
-        <p>Dejá tu bicicleta o vehículo eléctrico en manos de técnicos capacitados. Trabajamos con repuestos originales y herramientas de precisión.</p>
-        <ul class="service-list">
-          <li><strong>Service Completo MTB y Ruta:</strong> Regulación de cambios, centrado de ruedas, purgado de frenos hidráulicos y lubricación.</li>
-          <li><strong>Diagnóstico Eléctrico:</strong> Revisión de baterías de litio, controladoras, aceleradores y sistemas de carga.</li>
-          <li><strong>Armado en Caja:</strong> ¿Compraste afuera? La armamos y dejamos lista para rodar con total seguridad.</li>
-        </ul>
-        <a href="https://wa.me/message/T2E2MSMTSZFHD1" target="_blank" rel="noopener" class="btn btn-primary">Reservar Turno en Taller</a>
-      </div>
-    </div>
-  </section>
-
-  <!-- Alquiler Section -->
-  <section class="section rental-section" id="alquiler">
-    <div class="container rental-box">
-      <div class="rental-text">
-        <span class="eyebrow">Turismo &amp; Paseo</span>
-        <h2>¿Visitás Termas de Río Hondo? ¡Alquilá tu bici o moto eléctrica!</h2>
-        <p>Recorré la ciudad, la costanera y los circuitos termales sin preocupaciones. Alquiler por hora, medio día o jornada completa con casco y candado incluidos.</p>
-      </div>
-      <div class="rental-action">
-        <a href="https://wa.me/message/T2E2MSMTSZFHD1" target="_blank" rel="noopener" class="btn btn-accent">Consultar Disponibilidad</a>
-      </div>
-    </div>
-  </section>
-
-  <!-- Footer -->
-  <footer class="footer" id="contacto">
-    <div class="container footer-grid">
-      <div class="footer-brand">
-        <div class="brand">
-          <img src="LOGO/SaveClip.App_933948682_18215024206367764_1403463614910785456_n.png" alt="Delta Bikes Logo" class="brand-logo" />
-          <div class="brand-text">
-            <span class="brand-name">DELTA <strong>BIKES</strong></span>
-            <span class="brand-sub">Termas de Río Hondo, Santiago del Estero</span>
+    <!-- 2. ELEGÍ TU AVENTURA -->
+    <section class="section" id="aventura">
+      <div class="container">
+        <div class="section-head">
+          <div>
+            <span class="eyebrow">Filtrá por estilo</span>
+            <h2>Elegí tu aventura</h2>
           </div>
+          <p>Tocá tu disciplina y entrá directo al catálogo filtrado con los modelos ideales para vos.</p>
         </div>
-        <p class="footer-desc">Venta y alquiler de bicicletas, motos eléctricas, triciclos eléctricos, monopatines, service profesional y accesorios. Envíos a toda Argentina.</p>
-        <div class="social-links">
-          <a href="https://www.instagram.com/deltabikess/" target="_blank" rel="noopener" class="social-pill">Instagram @deltabikess</a>
-          <a href="https://wa.me/message/T2E2MSMTSZFHD1" target="_blank" rel="noopener" class="social-pill">WhatsApp Directo</a>
-        </div>
+        <div class="adventure-grid" id="adventureGrid"></div>
       </div>
+    </section>
 
-      <div class="footer-col">
-        <h4>Categorías</h4>
-        <ul>
-          <li><a href="#catalogo" data-footer-cat="Bicicletas">Bicicletas MTB</a></li>
-          <li><a href="#catalogo" data-footer-cat="Motos Eléctricas">Motos Eléctricas</a></li>
-          <li><a href="#catalogo" data-footer-cat="Monopatines">Monopatines Eléctricos</a></li>
-          <li><a href="#catalogo" data-footer-cat="Triciclos Eléctricos">Triciclos Eléctricos</a></li>
-          <li><a href="#catalogo" data-footer-cat="Accesorios">Accesorios y Cascos</a></li>
-        </ul>
+    <!-- 3. MARCAS OFICIALES -->
+    <section class="brands-strip" aria-label="Marcas que trabajamos">
+      <div class="container">
+        <div class="brands-label">Marcas destacadas — Tocá una marca para ver sus modelos</div>
+        <div class="brands-row" id="brandsRow"></div>
       </div>
+    </section>
 
-      <div class="footer-col">
-        <h4>Información</h4>
-        <ul>
-          <li><a href="#servicios">Service y Taller</a></li>
-          <li><a href="#alquiler">Alquiler en Termas</a></li>
-          <li><a href="#catalogo">Medios de Pago</a></li>
-          <li><a href="#catalogo">Envíos Nacionales</a></li>
-        </ul>
-      </div>
-
-      <div class="footer-col">
-        <h4>Contacto &amp; Horarios</h4>
-        <ul class="contact-info">
-          <li>📍 Termas de Río Hondo, Sgo. del Estero</li>
-          <li>🕒 Lun a Sáb: 9:00 a 13:00 y 17:00 a 21:00 hs</li>
-          <li>💳 Visa, Mastercard, Mercado Pago, Transferencia</li>
-        </ul>
-      </div>
-    </div>
-
-    <div class="footer-bottom">
-      <div class="container footer-bottom-inner">
-        <span>© 2026 Delta Bikes Bicicletería — Maqueta E-Commerce</span>
-        <span>Desarrollado para presentación comercial</span>
-      </div>
-    </div>
-  </footer>
-
-  <!-- Product Detail Modal -->
-  <div class="modal-backdrop" id="productModal" aria-hidden="true">
-    <div class="modal-dialog" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
-      <button class="modal-close" id="closeModalBtn" aria-label="Cerrar">&times;</button>
-      <div class="modal-body" id="modalBody">
-        <!-- Populated by app.js -->
-      </div>
-    </div>
-  </div>
-
-  <!-- Cart Drawer -->
-  <div class="drawer-backdrop" id="cartDrawerBackdrop" aria-hidden="true">
-    <aside class="cart-drawer" role="dialog" aria-modal="true" aria-label="Carrito de compras">
-      <div class="cart-header">
-        <h3>Tu Carrito</h3>
-        <button class="modal-close" id="closeCartBtn" aria-label="Cerrar carrito">&times;</button>
-      </div>
-
-      <div class="cart-items" id="cartItems">
-        <!-- Populated by app.js -->
-      </div>
-
-      <div class="cart-footer" id="cartFooter">
-        <div class="shipping-calc">
-          <label for="postalCodeInput">Calcular envío nacional (CP):</label>
-          <div class="shipping-row">
-            <input type="text" id="postalCodeInput" placeholder="Ej: 4220 o 1425" maxlength="8" />
-            <button type="button" id="calcShippingBtn" class="btn-sm">Calcular</button>
+    <!-- 4. CARRUSEL DESTACADOS -->
+    <section class="section">
+      <div class="container">
+        <div class="section-head">
+          <div>
+            <span class="eyebrow">Lo más buscado</span>
+            <h2>Destacados de la tienda</h2>
           </div>
-          <span class="shipping-result" id="shippingResult"></span>
+          <a href="tienda.html" class="section-link">Ver todo el catálogo →</a>
         </div>
 
-        <div class="cart-totals">
-          <div class="total-row">
-            <span>Subtotal</span>
-            <strong id="cartSubtotal">$0</strong>
-          </div>
-          <div class="total-row discount-row">
-            <span>Transferencia (10% OFF)</span>
-            <strong id="cartTransfer">$0</strong>
-          </div>
-          <div class="total-row cuotas-row">
-            <span>6 cuotas sin interés de</span>
-            <strong id="cartCuotas">$0</strong>
+        <div class="carousel-wrap">
+          <button class="carousel-nav-btn prev" id="featPrev" aria-label="Anterior">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><path d="m15 18-6-6 6-6"/></svg>
+          </button>
+          <div class="carousel-track" id="featuredCarousel"></div>
+          <button class="carousel-nav-btn next" id="featNext" aria-label="Siguiente">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><path d="m9 18 6-6-6-6"/></svg>
+          </button>
+        </div>
+      </div>
+    </section>
+
+    <!-- 5. MOVILIDAD ELÉCTRICA (EN INICIO + ENLACE A PÁGINA PROPIA) -->
+    <section class="section section-alt" id="electrica-home">
+      <div class="container">
+        <div class="electric-showcase">
+          <img src="BANNERS/banner-electrica.jpg" alt="Movilidad Eléctrica Delta Bikes" />
+          <div class="electric-showcase-overlay">
+            <span class="eyebrow electric">⚡ Línea Eléctrica</span>
+            <h2>Movilidad <span>Eléctrica</span> sin límites</h2>
+            <p>Motos eléctricas, e-bikes de litio, monopatines plegables y triciclos eléctricos. Carga en enchufe hogareño de 220V, repuestos y service propio en Delta Bikes.</p>
+            <div class="electric-stats-row">
+              <div class="electric-stat"><strong>Hasta 65 km</strong><span>Autonomía real</span></div>
+              <div class="electric-stat"><strong>220V</strong><span>Carga hogareña</span></div>
+              <div class="electric-stat"><strong>30% Seña</strong><span>Reservá tu unidad</span></div>
+            </div>
+            <div style="display:flex; gap:12px; flex-wrap:wrap;">
+              <a href="electrica.html" class="btn btn-electric">Ver Sección Eléctrica</a>
+              <a href="service.html#alquiler" class="btn btn-outline">Alquilar en Termas</a>
+            </div>
           </div>
         </div>
 
-        <button class="btn btn-primary btn-full" id="checkoutWhatsappBtn">
-          Finalizar Pedido por WhatsApp
-        </button>
+        <div class="products-grid-4" id="electricPreviewGrid"></div>
       </div>
-    </aside>
-  </div>
+    </section>
 
-  <!-- Floating WhatsApp CTA -->
-  <a href="https://wa.me/message/T2E2MSMTSZFHD1" target="_blank" rel="noopener" class="whatsapp-float" aria-label="Contactar por WhatsApp">
-    <svg width="26" height="26" viewBox="0 0 24 24" fill="currentColor"><path d="M12.031 2c-5.516 0-9.969 4.453-9.969 9.969 0 1.766.469 3.484 1.344 5l-1.406 5.156 5.281-1.375c1.469.797 3.109 1.219 4.75 1.219 5.516 0 9.969-4.453 9.969-9.969S17.547 2 12.031 2zm5.813 14.125c-.25.703-1.438 1.344-2 1.422-.531.078-1.203.109-1.938-.125-.453-.141-1.031-.328-1.766-.656-3.094-1.344-5.109-4.469-5.266-4.672-.156-.203-1.266-1.688-1.266-3.219s.797-2.281 1.078-2.594c.281-.313.609-.391.813-.391.203 0 .406.016.578.016.188 0 .438-.078.688.531.25.609.859 2.094.938 2.25.078.156.125.344.016.547-.109.203-.156.344-.313.531-.156.188-.328.406-.469.547-.156.156-.313.328-.141.641.172.313.781 1.297 1.672 2.094 1.156 1.031 2.125 1.344 2.438 1.5.313.156.484.125.672-.078.188-.203.781-.906.984-1.219.203-.313.422-.266.703-.156.281.109 1.797.844 2.109 1 .313.156.516.234.594.359.078.125.078.734-.172 1.438z"/></svg>
-  </a>
+    <!-- 6. ACCESORIOS PREVIEW ("Desde $...") -->
+    <section class="section" id="accesorios-home">
+      <div class="container">
+        <div class="section-head">
+          <div>
+            <span class="eyebrow">Equipate completo</span>
+            <h2>Accesorios &amp; Repuestos</h2>
+          </div>
+          <a href="accesorios.html" class="section-link">Ver toda la sección de accesorios →</a>
+        </div>
+        <div class="acc-tiles-grid" id="accTilesGrid"></div>
+      </div>
+    </section>
 
-  <!-- Toast Notification -->
-  <div class="toast" id="toast"></div>
+    <!-- 7. REELS / MATERIAL DE REDES -->
+    <section class="section section-alt" id="reels">
+      <div class="container">
+        <div class="reels-section-head">
+          <span class="eyebrow">En redes • @deltabikess</span>
+          <h2>Descubrí los nuevos Reels</h2>
+          <p>Conocé nuestros productos, entregas y el día a día del taller en video.</p>
+        </div>
 
+        <div class="carousel-wrap">
+          <button class="carousel-nav-btn prev" id="reelPrev" aria-label="Anterior reel">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><path d="m15 18-6-6 6-6"/></svg>
+          </button>
+          <div class="reels-track" id="reelsTrack"></div>
+          <button class="carousel-nav-btn next" id="reelNext" aria-label="Siguiente reel">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><path d="m9 18 6-6-6-6"/></svg>
+          </button>
+        </div>
+      </div>
+    </section>
+
+    <!-- 8. ÚLTIMAS ENTREGAS -->
+    <section class="section" id="ultimas-entregas">
+      <div class="container">
+        <div class="section-head">
+          <div>
+            <span class="eyebrow">Clientes reales · @deltabikess</span>
+            <h2>Últimas entregas</h2>
+          </div>
+          <a href="https://www.instagram.com/deltabikess/" target="_blank" rel="noopener" class="section-link">Ver más en Instagram →</a>
+        </div>
+        <div class="deliveries-grid" id="deliveriesGrid"></div>
+      </div>
+    </section>
+
+    <!-- 9. COMPRÁ EN 3 PASOS -->
+    <section class="section section-alt">
+      <div class="container">
+        <div class="section-head">
+          <div>
+            <span class="eyebrow">Simple y seguro</span>
+            <h2>Tu bici o eléctrica en 3 pasos</h2>
+          </div>
+          <p>Comprá online desde cualquier provincia con el respaldo real de nuestro local físico.</p>
+        </div>
+        <div class="steps-grid">
+          <div class="step-card">
+            <div class="step-num">01</div>
+            <h3>Elegís tu modelo</h3>
+            <p>Filtrá por estilo, marca o rodado. Si dudás con el talle o la autonomía, te asesoramos directo por WhatsApp.</p>
+          </div>
+          <div class="step-card">
+            <div class="step-num">02</div>
+            <h3>Abonás o reservás</h3>
+            <p>15% OFF con transferencia, hasta 6 cuotas sin interés o 30% de seña para reservar vehículos eléctricos.</p>
+          </div>
+          <div class="step-card">
+            <div class="step-num">03</div>
+            <h3>Retirás o te enviamos</h3>
+            <p>Sale calibrada desde nuestro taller en Termas o despachamos embalada y asegurada en 24/48 hs a todo el país.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 9. TALLER Y LOCAL (2 COLUMNAS) -->
+    <section class="section section-tight">
+      <div class="container split-2">
+        <div class="info-panel">
+          <img class="info-panel-bg" src="BANNER SERVICES/SaveClip.App_538860193_1337368561213279_485948798962770984_n.jpg_876ca2d0 (1).jpg" alt="Taller Delta Bikes" />
+          <div class="info-panel-content">
+            <span class="eyebrow">Service Oficial</span>
+            <h3>Taller mecánico &amp; eléctrico</h3>
+            <p>Regulación de cambios, purgado hidráulico, centrado de ruedas, diagnóstico de baterías y armado de bicis compradas en caja.</p>
+            <a href="service.html" class="btn btn-primary btn-sm">Ver planes &amp; pedir turno</a>
+          </div>
+        </div>
+
+        <div class="info-panel">
+          <img class="info-panel-bg" src="AVENTURA/ciudad.jpg" alt="Alquiler en Termas de Río Hondo" />
+          <div class="info-panel-content">
+            <span class="eyebrow electric">Turismo &amp; Paseo</span>
+            <h3>Alquiler en Termas de Río Hondo</h3>
+            <p>Recorré la ciudad y la costanera en bicicleta o moto eléctrica. Alquiler por hora, medio día o jornada con casco incluido.</p>
+            <a href="service.html#alquiler" class="btn btn-electric btn-sm">Consultar tarifas</a>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 10. TRUST BADGES -->
+    <section class="section section-tight">
+      <div class="container trust-grid">
+        <div class="trust-card">
+          <div class="trust-icon">💸</div>
+          <div>
+            <h4>15% OFF transferencia</h4>
+            <p>El precio bonificado ya figura destacado en cada producto.</p>
+          </div>
+        </div>
+        <div class="trust-card">
+          <div class="trust-icon">💳</div>
+          <div>
+            <h4>6 cuotas sin interés</h4>
+            <p>Con tarjetas bancarias y Mercado Pago desde todo el país.</p>
+          </div>
+        </div>
+        <div class="trust-card">
+          <div class="trust-icon">🚚</div>
+          <div>
+            <h4>Envíos a todo el país</h4>
+            <p>Andreani, Vía Cargo y Correo Argentino con seguro incluido.</p>
+          </div>
+        </div>
+        <div class="trust-card">
+          <div class="trust-icon">🛡️</div>
+          <div>
+            <h4>Garantía &amp; pre-entrega</h4>
+            <p>Cada unidad se revisa y calibra antes de entregarse o enviarse.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <div id="siteFooterMount"></div>
+
+  <script src="data.js"></script>
+  <script src="reels.js"></script>
   <script src="app.js"></script>
+  <script>
+    document.addEventListener('DOMContentLoaded', () => {
+      const D = window.DELTA;
+
+      // Últimas entregas (sección propia)
+      document.getElementById('deliveriesGrid').innerHTML = window.DELIVERIES.map(
+        (item, idx) => `
+          <article class="delivery-card">
+            <div class="delivery-card-media">
+              <img src="${item.image}" alt="${item.product}" loading="lazy" />
+              <span class="delivery-card-badge">Entrega #${idx + 1}</span>
+            </div>
+            <div class="delivery-card-body">
+              <h3>${item.product}</h3>
+              <p>${item.label} · ${item.date}</p>
+              <a href="${item.igUrl}" target="_blank" rel="noopener" class="btn btn-outline btn-sm btn-full">Ver en Instagram</a>
+            </div>
+          </article>
+        `
+      ).join('');
+
+      // Elegí tu aventura
+      document.getElementById('adventureGrid').innerHTML = window.ADVENTURES.map(
+        (a) => `
+          <a href="${a.href}" class="adventure-card ${a.accent === 'cyan' ? 'cyan' : ''}">
+            <img src="${a.image}" alt="${a.title}" loading="lazy" />
+            <div class="adventure-content">
+              <span class="adventure-eyebrow">${a.eyebrow}</span>
+              <h3>${a.title}</h3>
+              <p>${a.desc}</p>
+              <span class="adventure-cta">Ver filtro →</span>
+            </div>
+          </a>
+        `
+      ).join('');
+
+      // Brands strip
+      document.getElementById('brandsRow').innerHTML = window.BRANDS.map(
+        (b) => `
+          <a href="tienda.html?marca=${encodeURIComponent(b.slug)}" class="brand-tile">
+            ${
+              b.logo
+                ? `<img src="${b.logo}" alt="${b.name}" />`
+                : `<div class="brand-tile-mark ${b.style || ''}">${b.name}</div>`
+            }
+            <span>${b.tagline}</span>
+          </a>
+        `
+      ).join('');
+
+      // Featured carousel
+      const feat = window.PRODUCTS.filter((p) => p.featured);
+      const featTrack = document.getElementById('featuredCarousel');
+      featTrack.innerHTML = feat.map(D.renderProductCard).join('');
+      document.getElementById('featPrev').addEventListener('click', () => featTrack.scrollBy({ left: -320, behavior: 'smooth' }));
+      document.getElementById('featNext').addEventListener('click', () => featTrack.scrollBy({ left: 320, behavior: 'smooth' }));
+
+      // Electric preview (4 items)
+      const electrics = window.PRODUCTS.filter((p) => p.isElectric);
+      document.getElementById('electricPreviewGrid').innerHTML = electrics.map(D.renderProductCard).join('');
+
+      // Accessory tiles with "Desde $..."
+      document.getElementById('accTilesGrid').innerHTML = window.ACCESSORY_SUBCATEGORIES.map((tile) => {
+        const matching = window.PRODUCTS.filter((p) => p.category === 'Accesorios' && p.subCategory === tile.slug);
+        const minPrice = matching.length ? Math.min(...matching.map((m) => D.transferPrice(m.price))) : 0;
+        return `
+          <a href="${tile.href}" class="acc-tile">
+            <img src="${tile.image}" alt="${tile.title}" loading="lazy" />
+            <div class="acc-tile-body">
+              <h3>${tile.title}</h3>
+              <span class="acc-tile-from">${minPrice ? `Desde ${D.formatARS(minPrice)} transf.` : 'Ver catálogo'}</span>
+            </div>
+          </a>
+        `;
+      }).join('');
+
+      // Reels carousel
+      D.renderReels('reelsTrack');
+      const reelTrack = document.getElementById('reelsTrack');
+      document.getElementById('reelPrev').addEventListener('click', () => reelTrack.scrollBy({ left: -260, behavior: 'smooth' }));
+      document.getElementById('reelNext').addEventListener('click', () => reelTrack.scrollBy({ left: 260, behavior: 'smooth' }));
+    });
+  </script>
 </body>
 </html>

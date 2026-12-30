@@ -1,0 +1,154 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Movilidad Eléctrica | Delta Bikes — Motos, E-Bikes, Monopatines &amp; Triciclos</title>
+  <meta name="description" content="Motos eléctricas, bicicletas eléctricas de litio, monopatines plegables y triciclos eléctricos en Termas de Río Hondo con envíos a toda Argentina." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Big+Shoulders+Display:wght@700;800;900&family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <div id="siteHeaderMount"></div>
+
+  <!-- Hero exclusivo Eléctrica -->
+  <section class="page-hero electric-hero">
+    <img class="page-hero-bg" src="BANNERS/banner-electrica.jpg" alt="Movilidad Eléctrica Delta Bikes" />
+    <div class="container page-hero-inner">
+      <nav class="breadcrumb">
+        <a href="index.html">Inicio</a>
+        <span>/</span>
+        <span>Movilidad Eléctrica</span>
+      </nav>
+      <span class="eyebrow electric">⚡ Cero emisiones · Cero nafta</span>
+      <h1>Movilidad <span style="color:var(--electric);">Eléctrica</span></h1>
+      <p>Motos urbanas, bicicletas eléctricas con batería de litio integrada, monopatines plegables y triciclos de máxima estabilidad. Reservá tu unidad con <strong>30% de seña</strong> y recibila en cualquier punto del país.</p>
+
+      <div class="pill-tabs" id="electricTabs">
+        <button class="pill-tab electric active" data-sub="">Todos</button>
+        <button class="pill-tab electric" data-sub="Motos Eléctricas">Motos Eléctricas</button>
+        <button class="pill-tab electric" data-sub="E-Bikes">E-Bikes</button>
+        <button class="pill-tab electric" data-sub="Monopatines">Monopatines</button>
+        <button class="pill-tab electric" data-sub="Triciclos Eléctricos">Triciclos Eléctricos</button>
+      </div>
+    </div>
+  </section>
+
+  <!-- Catálogo eléctrico -->
+  <section class="section">
+    <div class="container">
+      <div class="products-grid-4" id="electricGrid"></div>
+    </div>
+  </section>
+
+  <!-- Comparador rápido -->
+  <section class="section section-alt">
+    <div class="container">
+      <div class="section-head">
+        <div>
+          <span class="eyebrow electric">Elegí con datos</span>
+          <h2>Comparador rápido</h2>
+        </div>
+        <p>Compará autonomía, velocidad, tiempo de carga y potencia para elegir el vehículo eléctrico ideal para tu rutina.</p>
+      </div>
+
+      <div class="table-wrap">
+        <table class="compare-table" id="compareTable">
+          <thead>
+            <tr>
+              <th>Modelo</th>
+              <th>Tipo</th>
+              <th>Autonomía</th>
+              <th>Velocidad</th>
+              <th>Carga</th>
+              <th>Potencia</th>
+              <th>Peso máx.</th>
+              <th>Licencia</th>
+            </tr>
+          </thead>
+          <tbody></tbody>
+        </table>
+      </div>
+    </div>
+  </section>
+
+  <!-- FAQ Eléctricas -->
+  <section class="section">
+    <div class="container">
+      <div class="section-head">
+        <div>
+          <span class="eyebrow electric">Preguntas frecuentes</span>
+          <h2>Todo sobre vehículos eléctricos</h2>
+        </div>
+      </div>
+
+      <div class="faq-list">
+        <details class="faq-item" open>
+          <summary>¿Cómo y dónde se cargan?</summary>
+          <p>Todos los modelos se cargan en cualquier enchufe doméstico de 220V (como un celular o notebook). El costo eléctrico de una carga completa es mínimo frente al combustible.</p>
+        </details>
+        <details class="faq-item">
+          <summary>¿Requieren patente o carnet de conducir?</summary>
+          <p>En la categoría de movilidad eléctrica liviana urbana (monopatines, e-bikes y bici-motos dentro de los límites vigentes), te asesoramos según tu municipio antes de comprar.</p>
+        </details>
+        <details class="faq-item">
+          <summary>¿Tienen repuestos y servicio técnico para baterías?</summary>
+          <p>Sí. En nuestro taller de Termas de Río Hondo realizamos diagnóstico de baterías, controladoras, aceleradores, frenos y neumáticos, con soporte para todo el país.</p>
+        </details>
+        <details class="faq-item">
+          <summary>¿Cómo funciona la reserva con 30% de seña?</summary>
+          <p>Abonás el 30% por transferencia o link de pago para congelar precio y stock. Te enviamos video de revisión desde el local y cancelás el saldo al retirar o antes del despacho.</p>
+        </details>
+      </div>
+    </div>
+  </section>
+
+  <div id="siteFooterMount"></div>
+
+  <script src="data.js"></script>
+  <script src="reels.js"></script>
+  <script src="app.js"></script>
+  <script>
+    document.addEventListener('DOMContentLoaded', () => {
+      const items = window.PRODUCTS.filter((p) => p.isElectric);
+      const grid = document.getElementById('electricGrid');
+      const tabs = document.querySelectorAll('#electricTabs .pill-tab');
+
+      const render = (sub = '') => {
+        const list = sub ? items.filter((i) => i.subCategory === sub) : items;
+        grid.innerHTML = list.map(window.DELTA.renderProductCard).join('');
+      };
+
+      tabs.forEach((t) => {
+        t.addEventListener('click', () => {
+          tabs.forEach((b) => b.classList.remove('active'));
+          t.classList.add('active');
+          render(t.dataset.sub);
+        });
+      });
+
+      document.querySelector('#compareTable tbody').innerHTML = items
+        .map((p) => {
+          const s = p.electricSpecs || {};
+          return `
+            <tr>
+              <td><a href="producto.html?slug=${encodeURIComponent(p.slug)}" style="font-weight:700; color:#fff;">${p.name}</a></td>
+              <td>${s.tipo || '-'}</td>
+              <td style="color:var(--electric); font-weight:700;">${s.autonomia || '-'}</td>
+              <td>${s.velocidad || '-'}</td>
+              <td>${s.carga || '-'}</td>
+              <td>${s.potencia || '-'}</td>
+              <td>${s.pesoMax || '-'}</td>
+              <td>${s.licencia || '-'}</td>
+            </tr>
+          `;
+        })
+        .join('');
+
+      render('');
+    });
+  </script>
+</body>
+</html>
